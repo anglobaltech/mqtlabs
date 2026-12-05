@@ -1,9 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 
 export default function GlobalPopup() {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
+
   const [isOpen, setIsOpen] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
@@ -30,7 +34,7 @@ export default function GlobalPopup() {
 
   // Show popup after 10 seconds
   useEffect(() => {
-    if (hasSubmitted) return;
+    if (isAdmin || hasSubmitted) return;
 
     firstTimerRef.current = setTimeout(() => {
       setIsOpen(true);
@@ -127,7 +131,7 @@ export default function GlobalPopup() {
     }
   };
 
-  if (!isOpen || hasSubmitted) return null;
+  if (isAdmin || !isOpen || hasSubmitted) return null;
 
   return (
     <div

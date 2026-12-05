@@ -1,13 +1,14 @@
 import "./globals.css";
-import Header from "../../components/Header";
-import ConsultationBanner from "../../components/ConsultationBanner";
-import Footer from "../../components/Footer";
-import GlobalPopup from "../../components/globalPopUp";
-import FloatingContact from "../../components/FloatingContact";
+import LayoutChrome from "../../components/LayoutChrome";
 import ScrollObserver from "../../components/ScrollObserver";
 
 export const metadata = {
   metadataBase: new URL("https://mqtlab.com"),
+  applicationName: "MQT Lab",
+  appleWebApp: {
+    title: "MQT Lab",
+    statusBarStyle: "default",
+  },
   title: {
     default:
       "Minu Quality Testing Laboratories | Material Testing Lab in Noida & Delhi NCR",
@@ -47,7 +48,7 @@ export const metadata = {
     description:
       "Reliable material testing laboratory located at Plot No. 79, Sector 155, Noida. Testing for wood, plywood, water, furniture, cement, soil, and aggregates.",
     url: "https://mqtlab.com",
-    siteName: "Minu Quality Testing Laboratories Private Limited",
+    siteName: "MQT Lab",
     images: [
       {
         url: "/testing/laboratory-banner.png",
@@ -93,7 +94,7 @@ const organizationSchema = {
       "@type": "Organization",
       "@id": "https://mqtlab.com/#organization",
       name: "Minu Quality Testing Laboratories Private Limited",
-      alternateName: ["MQTL", "MQT Laboratory"],
+      alternateName: ["MQT Lab", "MQTL", "MQT Laboratory"],
       url: "https://mqtlab.com",
       logo: {
         "@type": "ImageObject",
@@ -113,7 +114,12 @@ const organizationSchema = {
       "@type": "WebSite",
       "@id": "https://mqtlab.com/#website",
       url: "https://mqtlab.com",
-      name: "Minu Quality Testing Laboratories",
+      name: "MQT Lab",
+      alternateName: [
+        "MQTL",
+        "MQT Laboratory",
+        "Minu Quality Testing Laboratories",
+      ],
       publisher: {
         "@id": "https://mqtlab.com/#organization",
       },
@@ -132,14 +138,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="antialiased">
         <ScrollObserver />
-        <Header />
-        <main>
-          {children}
-          <GlobalPopup />
-        </main>
-        <ConsultationBanner />
-        <Footer />
-        <FloatingContact />
+        <LayoutChrome>{children}</LayoutChrome>
       </body>
     </html>
   );

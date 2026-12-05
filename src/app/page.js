@@ -1,4 +1,43 @@
 import Hero from "../../components/Hero";
+import { db } from "@/lib/firebase";
+import { collection, getDocs, query, where } from "firebase/firestore";
+
+export const dynamic = "force-dynamic";
+
+function getMs(val) {
+  if (!val) return 0;
+  if (typeof val?.toDate === "function") return val.toDate().getTime();
+  if (typeof val?.seconds === "number") return val.seconds * 1000;
+  if (typeof val === "string" && val.trim()) {
+    const raw = val.trim();
+    const d = new Date(raw.length === 10 ? `${raw}T12:00:00Z` : raw);
+    return Number.isNaN(d.getTime()) ? 0 : d.getTime();
+  }
+  return 0;
+}
+
+async function getLatestHomeBlogs() {
+  try {
+    const q = query(collection(db, "blogs"), where("status", "==", "published"));
+    const snapshot = await getDocs(q);
+    const list = snapshot.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        title: data.title || "",
+        slug: data.slug || d.id,
+        category: data.serviceCategory || "Material Testing",
+        readTime: data.readTime || "4 min read",
+        excerpt: data.excerpt || "",
+        _sortTime: getMs(data.publishedAt) || getMs(data.createdAt),
+      };
+    });
+    list.sort((a, b) => b._sortTime - a._sortTime);
+    return list.slice(0, 3).map(({ _sortTime, ...rest }) => rest);
+  } catch {
+    return [];
+  }
+}
 
 export const metadata = {
   alternates: {
@@ -143,14 +182,16 @@ const faqSchema = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const latestBlogs = await getLatestHomeBlogs();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Hero />
+      <Hero latestBlogs={latestBlogs} />
     </>
   );
 }

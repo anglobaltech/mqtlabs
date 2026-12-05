@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   CheckCircle2,
   AlertCircle,
-  ChevronRight,
   ChevronDown,
   PhoneCall,
   ExternalLink,
@@ -152,15 +151,6 @@ export default function ContactPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-5 animate-fade-in-up">
-            <Link href="/" className="hover:text-white transition">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-red-400 font-semibold">Contact Us</span>
-          </nav>
-
           {/* Pre-Heading Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md animate-fade-in-up">
             <span className="w-2 h-2 rounded-full bg-[#fe1f24] animate-pulse" />

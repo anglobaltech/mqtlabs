@@ -169,6 +169,10 @@ const Header = () => {
                 )}
               </div>
 
+              <Link href="/blog" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
+                Blog
+              </Link>
+
               <Link href="/contact-us" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
                 Contact Us
               </Link>
@@ -328,6 +332,14 @@ const Header = () => {
           </div>
 
           <Link
+            href="/blog"
+            onClick={closeDrawer}
+            className="flex items-center px-6 py-4 text-[14px] font-semibold text-slate-900 uppercase tracking-wide border-b border-gray-100 hover:bg-[#05526e]/5 hover:text-[#05526e] transition"
+          >
+            Blog
+          </Link>
+
+          <Link
             href="/contact-us"
             onClick={closeDrawer}
             className="flex items-center px-6 py-4 text-[14px] font-semibold text-slate-900 uppercase tracking-wide border-b border-gray-100 hover:bg-[#05526e]/5 hover:text-[#05526e] transition"
@@ -358,4 +370,5 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default Header;     
+

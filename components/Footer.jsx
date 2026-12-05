@@ -19,6 +19,7 @@ const Footer = () => {
     { name: "Home", link: "/" },
     { name: "About Us", link: "/about" },
     { name: "Our Services", link: "/testing" },
+    { name: "Testing Blog", link: "/blog" },
     { name: "Contact Us", link: "/contact-us" },
     { name: "Terms & Conditions", link: "/terms-and-conditions" },
     { name: "Privacy Policy", link: "/privacy-policy" },

@@ -231,16 +231,8 @@ export default function TestingHubClient() {
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Breadcrumb & Status */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <nav className="flex items-center gap-2 text-xs text-slate-400 font-medium">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-red-400 font-semibold">Testing Catalog</span>
-            </nav>
-
+          {/* Top Status Pill */}
+          <div className="flex flex-wrap items-center justify-end gap-3 mb-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/90 text-[11px] font-semibold tracking-wide backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>Certified Testing Facility</span>

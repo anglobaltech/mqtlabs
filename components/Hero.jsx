@@ -47,6 +47,10 @@ import {
   Flame,
   Activity,
   Zap,
+  BookOpen,
+  ArrowUpRight,
+  QrCode,
+  Calendar,
 } from "lucide-react";
 
 // Homepage FAQ Dataset (Verified, technically accurate, zero copyright infringement, zero IS code clutter)
@@ -384,7 +388,95 @@ const submissionGuides = [
   },
 ];
 
-const HomePage = () => {
+// ── National Standards & Verified Calibration Framework ──
+const complianceFramework = [
+  {
+    title: "Standardized Testing Methodologies",
+    subtitle: "Benchmarked Reference Procedures",
+    description:
+      "All evaluations adhere to recognized test protocols for timber moisture, plywood cyclic boiling, concrete mixing water, cement compressive strength, and architectural hardware endurance.",
+    icon: ShieldCheck,
+    tag: "Verified Protocol",
+  },
+  {
+    title: "Calibrated Instrumentation & Metrology",
+    subtitle: "Traceable Sensors & Load Cells",
+    description:
+      "Digital universal testing machines (UTM), load cells, forced-convection ovens, and multi-parameter pH/TDS probes undergo scheduled calibration against national standards.",
+    icon: Scale,
+    tag: "Scheduled Calibration",
+  },
+  {
+    title: "Dual-Tier Engineering Review",
+    subtitle: "Multi-Stage Quality Oversight",
+    description:
+      "Raw test observations are scrutinized by a dedicated materials testing technician and cross-verified by the technical laboratory in-charge prior to certificate issuance.",
+    icon: BadgeCheck,
+    tag: "Dual Verification",
+  },
+  {
+    title: "Tamper-Evident Digital Certificates",
+    subtitle: "Encrypted QR Code Traceability",
+    description:
+      "Official laboratory certificates are published with encrypted digital signatures and unique sample QR codes, allowing instant verification on construction sites.",
+    icon: QrCode,
+    tag: "Instant Verification",
+  },
+];
+
+// ── Material Sizing & Nationwide Logistics Matrix ──
+const sampleLogisticsMatrix = [
+  {
+    category: "Wood & Structural Timber",
+    quantity: "3 Test Specimens",
+    dimensions: "50 mm × 50 mm × 150 mm",
+    packaging: "Moisture-sealed polywrap with end-grain wax seal to prevent natural drying.",
+    turnaround: "24–48 Hours",
+    icon: Trees,
+  },
+  {
+    category: "Plywood & Panel Products",
+    quantity: "2 Representative Panels",
+    dimensions: "300 mm × 300 mm square cuts",
+    packaging: "Rigid corrugated cardboard with edge protectors to avoid transit impact delamination.",
+    turnaround: "48–72 Hours (BWR Cycle)",
+    icon: Layers,
+  },
+  {
+    category: "Water Quality (Drinking & Concrete)",
+    quantity: "1 to 2 Litres",
+    dimensions: "Clean, sealed HDPE / glass container",
+    packaging: "Filled to the brim with zero air headspace; dispatched within 24 hours of sampling.",
+    turnaround: "24–48 Hours",
+    icon: Droplet,
+  },
+  {
+    category: "Cement, Mortar & Aggregates",
+    quantity: "5 kg Representative Sample",
+    dimensions: "Air-tight heavy-duty sample sack",
+    packaging: "Moisture-barrier double-poly bag with batch identification & site tag.",
+    turnaround: "3 to 28 Days (as per curing age)",
+    icon: Mountain,
+  },
+  {
+    category: "Furniture & Architectural Hardware",
+    quantity: "1 Functional Production Assembly",
+    dimensions: "Standard commercial production unit",
+    packaging: "Original manufacturer packaging with mounting screws & installation guide.",
+    turnaround: "48–96 Hours (cyclic fatigue)",
+    icon: Sofa,
+  },
+  {
+    category: "Concrete Paver Blocks & Soil",
+    quantity: "6 to 8 Paver Units / 5 kg Core Soil",
+    dimensions: "Full-scale pavers / sealed geotechnical core",
+    packaging: "Strapped on wooden pallet or sealed soil core canisters.",
+    turnaround: "24–72 Hours",
+    icon: Blocks,
+  },
+];
+
+const HomePage = ({ latestBlogs = [] }) => {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -734,20 +826,20 @@ const HomePage = () => {
       */}
 
       {/* ── 3. ABOUT US SECTION ── */}
-      <section id="about" className="py-20 bg-gradient-to-b from-[#f2f7fb] via-[#e9f2f8] to-[#f0f6fb] border-b border-slate-200/80 reveal-on-scroll">
+      <section id="about" className="py-8 sm:py-12 bg-gradient-to-b from-[#f2f7fb] via-[#e9f2f8] to-[#f0f6fb] border-b border-slate-200/80 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 sm:mb-10">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
                 <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
                 <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
                   Quality Evaluation Laboratory
                 </span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
                 About Minu Quality Testing Laboratories
               </h2>
-              <div className="w-16 h-1 bg-red-500 mx-auto mb-6 rounded-full" />
+              <div className="w-16 h-1 bg-red-500 mx-auto mb-4 rounded-full" />
               <p className="text-base sm:text-lg text-gray-600 max-w-6xl mx-auto leading-relaxed">
                 <b>Minu Quality Testing Laboratories Private Limited</b> is an independent commercial testing
                 laboratory in Noida, Uttar Pradesh, India, providing professional testing and evaluation services for{" "}
@@ -815,9 +907,9 @@ const HomePage = () => {
       </section>
 
       {/* ── 4. ALL 9 TESTING DISCIPLINES SECTION ── */}
-      <section id="services" className="py-20 sm:py-24 bg-gradient-to-b from-[#eaf2f8] via-[#e2edf6] to-[#e8f1f8] border-b border-slate-300/80">
+      <section id="services" className="py-8 sm:py-12 bg-gradient-to-b from-[#eaf2f8] via-[#e2edf6] to-[#e8f1f8] border-b border-slate-300/80">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14 reveal-on-scroll">
+          <div className="text-center mb-8 sm:mb-10 reveal-on-scroll">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
               <Layers className="w-3.5 h-3.5 text-red-600" />
               <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
@@ -887,9 +979,9 @@ const HomePage = () => {
       </section>
 
       {/* ── 5. LABORATORY INFRASTRUCTURE & EQUIPMENT SECTION ── */}
-      <section className="py-20 sm:py-24 bg-gradient-to-br from-[#06182b] via-[#09223e] to-[#0b2b4d] text-white border-y border-white/10 reveal-on-scroll">
+      <section className="py-8 sm:py-12 bg-gradient-to-br from-[#06182b] via-[#09223e] to-[#0b2b4d] text-white border-y border-white/10 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-3 shadow-2xs backdrop-blur-md">
               <Cpu className="w-3.5 h-3.5 text-sky-400" />
               <span className="text-[11px] font-bold text-sky-300 tracking-wider uppercase">
@@ -939,9 +1031,9 @@ const HomePage = () => {
       </section>
 
       {/* ── 6. 4-STEP TESTING WORKFLOW SECTION ── */}
-      <section className="py-20 sm:py-24 bg-gradient-to-b from-[#f3f7fb] via-[#eaf1f7] to-[#e2ebf4] border-b border-slate-300/80 reveal-on-scroll">
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-[#f3f7fb] via-[#eaf1f7] to-[#e2ebf4] border-b border-slate-300/80 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
               <ClipboardCheck className="w-3.5 h-3.5 text-red-600" />
               <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
@@ -989,9 +1081,9 @@ const HomePage = () => {
       </section>
 
       {/* ── 7. INDUSTRIES & APPLICATIONS SECTION ── */}
-      <section className="py-20 sm:py-24 bg-gradient-to-b from-[#edf4f9] via-[#e5eef6] to-[#edf4f9] border-b border-slate-300/80 reveal-on-scroll">
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-[#edf4f9] via-[#e5eef6] to-[#edf4f9] border-b border-slate-300/80 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
               <Building2 className="w-3.5 h-3.5 text-red-600" />
               <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
@@ -1035,9 +1127,9 @@ const HomePage = () => {
       </section>
 
       {/* ── 8. QUALITY PRINCIPLES SECTION ── */}
-      <section className="py-20 sm:py-24 bg-gradient-to-br from-[#07182b] via-[#0d2a4a] to-[#091f36] text-white border-y border-white/10 reveal-on-scroll">
+      <section className="py-8 sm:py-12 bg-gradient-to-br from-[#07182b] via-[#0d2a4a] to-[#091f36] text-white border-y border-white/10 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-3 shadow-2xs backdrop-blur-md">
               <Award className="w-3.5 h-3.5 text-sky-400" />
               <span className="text-[11px] font-bold text-sky-300 tracking-wider uppercase">
@@ -1077,42 +1169,50 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* ── 9. SAMPLE SUBMISSION GUIDELINES SECTION ── */}
-      <section className="py-20 sm:py-24 bg-gradient-to-b from-[#f1f6fa] via-[#e8f1f8] to-[#dfebf4] border-b border-slate-300/80 reveal-on-scroll">
+      {/* ── 8B. STANDARDS, CALIBRATION & QUALITY VERIFICATION FRAMEWORK ── */}
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#ffffff] border-b border-slate-300/80 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
-              <Boxes className="w-3.5 h-3.5 text-red-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
               <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
-                Technical Guidance
+                Quality Verification &amp; Traceability
               </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Sample Submission &amp; Preparation Guidelines
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-3">
+              National Standards &amp; Verified Calibration Framework
             </h2>
             <div className="w-20 h-1 bg-red-500 mx-auto mb-4 rounded-full" />
             <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
-              Follow these simple preparation tips to ensure your test specimens arrive in prime condition for evaluation.
+              Every analytical evaluation at MQTL is executed using calibrated servo-controlled load frames, standardized test protocols, and verifiable chain-of-custody documentation.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-            {submissionGuides.map((guide, idx) => {
-              const GuideIcon = guide.icon;
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-6 sm:mb-8">
+            {complianceFramework.map((item, idx) => {
+              const ItemIcon = item.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-red-300 transition-all flex flex-col justify-between"
+                  className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-red-400 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
-                      <GuideIcon className="w-5 h-5" />
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                        <ItemIcon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold tracking-wider uppercase text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                        {item.tag}
+                      </span>
                     </div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
-                      {guide.category}
+                    <h3 className="text-base font-bold text-gray-900 mb-1">
+                      {item.title}
                     </h3>
+                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2.5">
+                      {item.subtitle}
+                    </p>
                     <p className="text-gray-600 text-xs sm:text-[13px] leading-relaxed">
-                      {guide.guideline}
+                      {item.description}
                     </p>
                   </div>
                 </div>
@@ -1120,23 +1220,21 @@ const HomePage = () => {
             })}
           </div>
 
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-white via-white to-sky-50/50 border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="text-center sm:text-left">
-              <h4 className="text-lg font-bold text-gray-900 mb-1">
-                Need Guidance on Specific Sizing or Quantities?
+          {/* Quality Assurance Highlight Bar */}
+          <div className="max-w-6xl mx-auto bg-gradient-to-r from-[#06182c] via-[#09223e] to-[#0c2b4c] text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+            <div className="space-y-1">
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-red-400 text-xs font-bold uppercase tracking-wider">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>Certified Laboratory Operations</span>
+              </div>
+              <h4 className="text-lg sm:text-xl font-bold text-white">
+                100% Third-Party Impartiality &amp; Uncompromised Quality Reports
               </h4>
-              <p className="text-sm text-gray-600">
-                Our laboratory engineers can advise you on exact sample quantities and preparation details.
+              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                MQTL operates as an independent material testing facility with zero manufacturing affiliation, ensuring authentic results recognized across project inspections and regulatory audits.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-              <a
-                href="tel:+919971234474"
-                className="btn-shimmer px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-2 shadow-sm"
-              >
-                <PhoneCall className="w-4 h-4" />
-                Call: +91 99712 34474
-              </a>
+            <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() =>
@@ -1144,17 +1242,80 @@ const HomePage = () => {
                     .getElementById("home-enquiry-form")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm rounded-xl transition cursor-pointer"
+                className="btn-shimmer px-5 py-3 rounded-xl bg-[#fe1f24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-red-500/25 transition cursor-pointer"
               >
-                Request Callback
+                Request Quality Consultation
               </button>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ── 9. SAMPLE SIZING & NATIONWIDE LOGISTICS MATRIX ── */}
+      <section className="py-8 sm:py-12 bg-gradient-to-b from-[#eaf2f8] via-[#e2edf6] to-[#edf4f9] border-b border-slate-300/80 reveal-on-scroll">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
+              <Truck className="w-3.5 h-3.5 text-red-600" />
+              <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
+                Dispatch Protocol
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+              Sample Sizing, Preparation &amp; Logistics Matrix
+            </h2>
+            <div className="w-20 h-1 bg-red-500 mx-auto mb-4 rounded-full" />
+            <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
+              Follow these recommended sample dimensions and protective packaging criteria to ensure test specimens arrive in prime condition for evaluation.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {sampleLogisticsMatrix.map((item, idx) => {
+              const MatrixIcon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-red-400 transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center font-bold">
+                        <MatrixIcon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                        {item.turnaround}
+                      </span>
+                    </div>
+
+                    <h3 className="font-bold text-gray-900 text-base mb-1">
+                      {item.category}
+                    </h3>
+
+                    <div className="space-y-2 mt-3 pt-3 border-t border-slate-100 text-xs">
+                      <div>
+                        <span className="font-semibold text-slate-700 block">Required Quantity:</span>
+                        <span className="text-slate-600">{item.quantity}</span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-slate-700 block">Specimen Dimensions:</span>
+                        <span className="text-slate-600">{item.dimensions}</span>
+                      </div>
+                      <div>
+                        <span className="font-semibold text-slate-700 block">Packaging Protocol:</span>
+                        <span className="text-slate-600 leading-relaxed">{item.packaging}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* ── 10. CTA BANNER + CONSULTATION FORM SECTION ── */}
-      <section className="py-16 bg-gradient-to-r from-[#07182b] via-[#0b2440] to-[#0f3c5f]">
+      <section className="py-12 sm:py-14 bg-gradient-to-r from-[#07182b] via-[#0b2440] to-[#0f3c5f]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Left Side Content */}
@@ -1325,13 +1486,86 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* ── 10B. LATEST TECHNICAL TESTING ARTICLES & KNOWLEDGE HUB ── */}
+      {latestBlogs.length > 0 && (
+        <section className="py-8 sm:py-12 bg-gradient-to-b from-[#f3f7fb] via-[#eaf2f8] to-[#f0f6fb] border-b border-slate-300/80 reveal-on-scroll">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
+                  <BookOpen className="w-3.5 h-3.5 text-red-600" />
+                  <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
+                    Technical Knowledge Hub
+                  </span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+                  Latest Testing Insights &amp; Engineering Guides
+                </h2>
+                <div className="w-20 h-1 bg-red-500 mt-3 mb-2 rounded-full" />
+                <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
+                  Authored by the MQTL Technical Directorate: Practical guidance on material durability, laboratory test standards, and compliance criteria.
+                </p>
+              </div>
+
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase tracking-wider shadow-2xs hover:border-red-400 transition shrink-0"
+              >
+                <span>Explore All Articles</span>
+                <ArrowUpRight className="w-4 h-4 text-red-600" />
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-6">
+              {latestBlogs.map((art, idx) => (
+                <article
+                  key={art.id || idx}
+                  className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-red-400 transition-all duration-300 flex flex-col justify-between group"
+                >
+                  <div className="p-6">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 bg-red-50 border border-red-200/60 px-2.5 py-0.5 rounded-full">
+                        {art.category}
+                      </span>
+                      <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-slate-400" />
+                        {art.readTime}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors mb-2.5 line-clamp-2">
+                      <Link href={`/blog/${art.slug}`}>{art.title}</Link>
+                    </h3>
+
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
+                      {art.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                    <span className="text-slate-500">Testing Protocol</span>
+                    <Link
+                      href={`/blog/${art.slug}`}
+                      className="inline-flex items-center gap-1 text-red-600 hover:text-red-700 font-bold transition group-hover:translate-x-0.5 duration-200"
+                    >
+                      <span>Read Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── 11. FREQUENTLY ASKED QUESTIONS (FAQ) SECTION ── */}
       <section
-        className="py-16 sm:py-24 bg-gradient-to-b from-[#f0f5fa] via-[#e6f0f7] to-[#dceaf3] border-t border-slate-300"
+        className="py-8 sm:py-12 bg-gradient-to-b from-[#f0f5fa] via-[#e6f0f7] to-[#dceaf3] border-t border-slate-300"
         id="faqs"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+          <div className="text-center max-w-3xl mx-auto mb-8 reveal-on-scroll">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
               <HelpCircle className="w-3.5 h-3.5 text-red-600" />
               <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
@@ -1377,7 +1611,7 @@ const HomePage = () => {
           </div>
 
           {/* Bottom Card */}
-          <div className="reveal-scale mt-12 max-w-5xl mx-auto bg-gradient-to-br from-[#05526e] via-[#0a455c] to-[#0f3c5f] rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="reveal-scale mt-8 sm:mt-10 max-w-5xl mx-auto bg-gradient-to-br from-[#05526e] via-[#0a455c] to-[#0f3c5f] rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
             <div className="space-y-1 text-center md:text-left">
               <h3 className="text-lg sm:text-xl font-bold tracking-tight">
                 Have a testing requirement not listed here?
