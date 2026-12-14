@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -31,12 +32,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Soil Testing Services & Geotechnical Laboratory | MQTL",
+  title: "Soil Testing Services & Geotechnical Testing | MQTL",
   description:
-    "Professional soil testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for bearing capacity, CBR, Atterberg limits, compaction (Proctor), moisture, direct shear, and permeability as per recognized standard geotechnical specifications.",
+    "Professional soil testing services by MQTL in Noida, Delhi NCR. Accurate testing for bearing capacity, CBR, Atterberg limits, compaction (Proctor), moisture, direct shear, and permeability as per recognized standard geotechnical specifications.",
   keywords: [
     "Soil Testing Services",
-    "Soil Testing Laboratory",
+    "Soil Testing Center",
     "Soil Testing Lab Noida",
     "Geotechnical Soil Testing Delhi NCR",
     "Bearing Capacity Test Soil",
@@ -65,7 +66,7 @@ export const metadata = {
   openGraph: {
     title: "Soil Testing Services & Geotechnical Lab - MQTL",
     description:
-      "Professional soil testing laboratory providing bearing capacity, CBR, compaction, Atterberg limits, and shear strength analysis in Delhi NCR.",
+      "Professional soil testing services providing bearing capacity, CBR, compaction, Atterberg limits, and shear strength analysis in Delhi NCR.",
     url: "https://mqtlab.com/testing/soil-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -73,7 +74,7 @@ export const metadata = {
         url: "/Soil Testing.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Soil Testing Laboratory Noida",
+        alt: "MQTL Soil Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -83,7 +84,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Soil Testing Services & Geotechnical Lab - MQTL",
     description:
-      "Professional soil testing laboratory providing comprehensive geotechnical, physical, and subgrade strength evaluation.",
+      "Professional soil testing services providing comprehensive geotechnical, physical, and subgrade strength evaluation.",
     images: ["/Soil Testing.jpg"],
   },
 };
@@ -104,7 +105,7 @@ const testServices = [
   {
     title: "Standard & Modified Proctor Test",
     description:
-      "Evaluates compaction characteristics to establish Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for structural earth fills as per standard laboratory compaction procedures.",
+      "Evaluates compaction characteristics to establish Optimum Moisture Content (OMC) and Maximum Dry Density (MDD) for structural earth fills as per standard compaction procedures.",
     icon: Gauge,
   },
   {
@@ -200,7 +201,7 @@ const processSteps = [
   {
     step: "5",
     title: "Report Issuance",
-    description: "Compilation of geotechnical curves, classification according to standard soil engineering systems, and verified laboratory test reports.",
+    description: "Compilation of geotechnical curves, classification according to standard soil engineering systems, and verified test reports.",
     icon: FileText,
     badgeColor: "bg-slate-800",
   },
@@ -221,7 +222,7 @@ const sampleGuidelines = [
   },
   {
     title: "Intake & Delivery",
-    description: "Deliver directly to our laboratory facility at Plot No. 79, Sector 155, Noida (201310), protected against rough transit shocks and moisture loss.",
+    description: "Deliver directly to our testing facility at Plot No. 79, Sector 155, Noida (201310), protected against rough transit shocks and moisture loss.",
   },
 ];
 
@@ -255,7 +256,7 @@ const faqs = [
   },
   {
     q: "What is the difference between disturbed and undisturbed soil samples?",
-    a: "Disturbed soil samples have their natural structural arrangement altered during extraction and are suitable for index properties such as sieve analysis, Atterberg limits, specific gravity, and laboratory compaction. Undisturbed samples (extracted in thin-walled tubes with sealed ends) preserve in-situ soil fabric, moisture, and density, which is mandatory for shear strength, consolidation, and permeability testing.",
+    a: "Disturbed soil samples have their natural structural arrangement altered during extraction and are suitable for index properties such as sieve analysis, Atterberg limits, specific gravity, and compaction testing. Undisturbed samples (extracted in thin-walled tubes with sealed ends) preserve in-situ soil fabric, moisture, and density, which is mandatory for shear strength, consolidation, and permeability testing.",
   },
   {
     q: "What is California Bearing Ratio (CBR) and why is soaked CBR required?",
@@ -266,12 +267,12 @@ const faqs = [
     a: "The Liquid Limit (LL) is the moisture content at which soil transitions from plastic to liquid behavior. The Plasticity Index (PI = LL - PL) indicates the range of moisture over which the soil exhibits plasticity. High plasticity soils (such as black cotton soil or expansive clays) undergo massive volumetric swelling when wet and shrinking when dry, necessitating specialized foundation solutions.",
   },
   {
-    q: "How is Safe Bearing Capacity (SBC) calculated from laboratory test data?",
+    q: "How is Safe Bearing Capacity (SBC) calculated from test data?",
     a: "Safe Bearing Capacity is determined using standard geotechnical calculation formulas by combining shear parameters (cohesion 'c' and internal friction angle 'φ') derived from direct shear or triaxial tests with foundation dimensions (width and embedment depth). A factor of safety (typically 2.5 to 3.0) is applied against ultimate shear failure, verified against permissible settlement limits.",
   },
   {
     q: "How are soil test results reported for geotechnical engineering?",
-    a: "Laboratory test results—including moisture-density relationships, grain size distribution curves, Atterberg limits, and shear strength parameters—are compiled into certified geotechnical test reports.",
+    a: "Geotechnical test results—including moisture-density relationships, grain size distribution curves, Atterberg limits, and shear strength parameters—are compiled into certified geotechnical test reports.",
   },
 ];
 
@@ -341,11 +342,11 @@ export default function SoilTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Soil Testing Services &amp; Laboratory
+                Soil Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate soil bearing capacity, California Bearing
+                Professional testing services to evaluate soil bearing capacity, California Bearing
                 Ratio (CBR), Proctor compaction, Atterberg limits, direct shear strength, and permeability
                 for structural foundations and road infrastructure.
               </p>
@@ -389,20 +390,26 @@ export default function SoilTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["CBR Testing", "Proctor Compaction", "Direct Shear", "Atterberg Limits", "Bearing Capacity"]}
+                summary="Supporting developers, highway contractors, and structural consultants with traceable geotechnical reports."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/soil-testing-services.png"
-                alt="Soil testing laboratory equipment and geotechnical core specimens"
+                alt="Soil testing equipment and geotechnical core specimens"
                 fill
                 priority
                 className="object-cover object-[center_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -418,11 +425,11 @@ export default function SoilTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Soil Testing Services &amp; Laboratory
+                  Soil Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate soil bearing capacity, California Bearing
+                  Professional testing services to evaluate soil bearing capacity, California Bearing
                   Ratio (CBR), Proctor compaction, Atterberg limits, direct shear strength, and permeability
                   for structural foundations and road infrastructure.
                 </p>
@@ -459,10 +466,16 @@ export default function SoilTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["CBR Testing", "Proctor Compaction", "Direct Shear", "Atterberg Limits", "Bearing Capacity"]}
+                  summary="Supporting real estate developers, highway contractors, and structural consultants with verified geotechnical reports."
+                />
               </div>
             </div>
           </div>
@@ -511,14 +524,14 @@ export default function SoilTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
               <div className="relative h-[320px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md border border-gray-100">
                 <Image
                   src="/testing/soil-services.png"
-                  alt="Geotechnical soil sample undergoing shear and compaction laboratory analysis"
+                  alt="Geotechnical soil sample undergoing shear and compaction analysis"
                   fill
                   className="object-cover"
                 />
@@ -526,11 +539,11 @@ export default function SoilTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Geotechnical Soil Evaluation Laboratory
+                  Professional Geotechnical Soil Evaluation
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable soil testing services to analyze the physical,
+                  MQTL provides reliable soil testing services to analyze the physical,
                   mechanical, and hydraulic properties of subsoil strata required for building foundations,
                   highway alignments, bridges, and infrastructure earthworks.
                 </p>
@@ -599,7 +612,7 @@ export default function SoilTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Standardized physical, mechanical, and geotechnical evaluations performed under controlled laboratory conditions.
+                Standardized physical, mechanical, and geotechnical evaluations performed under controlled testing conditions.
               </p>
             </div>
 
@@ -653,7 +666,7 @@ export default function SoilTestingPage() {
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-7">
                   Our geotechnical testing services support residential high-rises, expressway embankments,
-                  industrial plants, and foundation slope stability. Laboratory evaluation provides the exact
+                  industrial plants, and foundation slope stability. Technical evaluation provides the exact
                   bearing capacity, settlement rates, and subgrade CBR required for secure engineering designs.
                 </p>
 
@@ -736,7 +749,7 @@ export default function SoilTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-slate-300 text-sm max-w-xl mx-auto mt-2">
-                Follow these technical guidelines when collecting and dispatching soil samples to our laboratory facility in Noida.
+                Follow these technical guidelines when collecting and dispatching soil samples to our testing facility in Noida.
               </p>
             </div>
 
@@ -809,7 +822,7 @@ export default function SoilTestingPage() {
                   Need Reliable Geotechnical Soil Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule subsoil borehole evaluations, request customized testing suites, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule subsoil borehole evaluations, request customized testing suites, or obtain verified test reports.
                 </p>
               </div>
 

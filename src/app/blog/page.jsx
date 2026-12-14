@@ -13,56 +13,107 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Material Testing Articles & Technical Insights | MQTL Laboratory",
+  title: "Material Testing Articles & Technical Insights",
   description:
     "Explore authoritative laboratory guides on wood, plywood, water potability, soil bearing capacity, cement, and architectural hardware testing from MQTL.",
+  keywords: [
+    "Material Testing Blog",
+    "Plywood Testing Guide",
+    "Wood Moisture Testing Articles",
+    "Water Quality Testing Blog",
+    "Construction Material Testing Noida",
+    "MQTL Knowledge Hub",
+  ],
   alternates: {
     canonical: "https://mqtlab.com/blog",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     title: "Material Testing Articles & Quality Insights | MQTL Lab",
     description:
       "Expert testing methodology, durability evaluations, and quality standards insights from Minu Quality Testing Laboratories.",
     url: "https://mqtlab.com/blog",
-    images: ["/testing/laboratory-banner.png"],
+    siteName: "MQT Lab",
+    images: [
+      {
+        url: "/hero-lab.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MQTL Technical Testing Knowledge Hub",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Material Testing Articles & Quality Insights | MQTL Lab",
+    description:
+      "Technical testing guides for wood, plywood, water, soil, cement & hardware from MQTL Noida.",
+    images: ["/hero-lab.jpg"],
   },
 };
 
-const blogListSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Blog",
-      "@id": "https://mqtlab.com/blog#blog",
-      url: "https://mqtlab.com/blog",
-      name: "MQTL Laboratory Testing Insights",
-      description:
-        "Technical testing guides and material quality standards publications by Minu Quality Testing Laboratories Private Limited.",
-      publisher: {
-        "@type": "Organization",
-        name: "Minu Quality Testing Laboratories Private Limited",
-        logo: "https://mqtlab.com/logo.png",
+function buildBlogListSchema(blogs) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://mqtlab.com/blog#blog",
+        url: "https://mqtlab.com/blog",
+        name: "MQTL Laboratory Testing Insights",
+        description:
+          "Technical testing guides and material quality standards publications by Minu Quality Testing Laboratories Private Limited.",
+        publisher: {
+          "@type": "Organization",
+          name: "Minu Quality Testing Laboratories Private Limited",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://mqtlab.com/mqtl-logo.png",
+          },
+        },
+        blogPost: blogs.slice(0, 20).map((b) => {
+          const pubMs = getTimestampMs(b.publishedAt);
+          return {
+            "@type": "BlogPosting",
+            headline: b.title,
+            url: `https://mqtlab.com/blog/${b.slug}`,
+            image: b.cardImage || b.coverImage || "https://mqtlab.com/hero-lab.jpg",
+            datePublished: pubMs > 0 ? new Date(pubMs).toISOString() : undefined,
+          };
+        }),
       },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://mqtlab.com",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Blog",
-          item: "https://mqtlab.com/blog",
-        },
-      ],
-    },
-  ],
-};
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://mqtlab.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: "https://mqtlab.com/blog",
+          },
+        ],
+      },
+    ],
+  };
+}
 
 function formatListingDate(val, style = "short") {
   if (!val) return null;
@@ -133,6 +184,7 @@ const SHORT_CATEGORY_LABELS = {
 
 export default async function BlogIndexPage() {
   const blogs = await getPublishedBlogs();
+  const blogListSchema = buildBlogListSchema(blogs);
 
   return (
     <main className="bg-slate-50 min-h-screen">

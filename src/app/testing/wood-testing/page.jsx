@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -38,12 +39,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Wood & Timber Testing Services & Laboratory | MQTL",
+  title: "Wood & Timber Testing Services | MQTL",
   description:
-    "Professional wood & timber testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for moisture, compressive strength, bending, density & hardness.",
+    "Professional wood & timber testing services by MQTL in Noida, Delhi NCR. Accurate testing for moisture, compressive strength, bending, density & hardness.",
   keywords: [
     "Wood Testing Services",
-    "Timber Testing Laboratory",
+    "Timber Testing Services",
     "Wood Testing Lab Noida",
     "Timber Quality Testing Delhi NCR",
     "Compressive Strength of Timber",
@@ -52,7 +53,7 @@ export const metadata = {
     "Wood Density Specific Gravity Test",
     "Timber Hardness Test",
     "Structural Timber Testing",
-    "Wood Material Testing Laboratory",
+    "Wood Material Testing Services",
     "Minu Quality Testing Laboratories Private Limited",
     "MQTL Lab",
   ],
@@ -73,15 +74,15 @@ export const metadata = {
   openGraph: {
     title: "Wood & Timber Testing Services & Quality Lab - MQTL",
     description:
-      "Professional wood and timber testing laboratory providing moisture, compressive strength, static bending, density, and durability testing in Delhi NCR.",
+      "Professional wood and timber testing facility providing moisture, compressive strength, static bending, density, and durability testing in Delhi NCR.",
     url: "https://mqtlab.com/testing/wood-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
       {
-        url: "/testing/wood-testing.jpeg",
+        url: "/wood-testing-service.jpeg",
         width: 1200,
         height: 630,
-        alt: "MQTL Wood Testing Laboratory Noida",
+        alt: "MQTL Wood Testing Noida",
       },
     ],
     locale: "en_IN",
@@ -91,8 +92,8 @@ export const metadata = {
     card: "summary_large_image",
     title: "Wood & Timber Testing Services & Quality Lab - MQTL",
     description:
-      "Professional wood and timber testing laboratory providing comprehensive mechanical, physical, and durability testing.",
-    images: ["/testing/wood-testing.jpeg"],
+      "Professional wood and timber testing facility providing comprehensive mechanical, physical, and durability testing.",
+    images: ["/wood-testing-service.jpeg"],
   },
 };
 
@@ -181,13 +182,13 @@ const processSteps = [
     step: "01",
     badgeColor: "bg-red-500",
     title: "Sample Collection",
-    description: "Wood samples are collected, cataloged, and conditioned under controlled laboratory protocols.",
+    description: "Wood samples are collected, cataloged, and conditioned under controlled testing protocols.",
     icon: ClipboardList,
   },
   {
     step: "02",
     badgeColor: "bg-[#0f2942]",
-    title: "Laboratory Testing",
+    title: "Sample Testing",
     description: "Mechanical, physical, and durability tests are conducted using calibrated UTM machinery.",
     icon: FlaskConical,
   },
@@ -201,8 +202,8 @@ const processSteps = [
   {
     step: "04",
     badgeColor: "bg-[#0f2942]",
-    title: "Laboratory Report",
-    description: "A tamper-proof, QR-coded laboratory test report is issued for compliance and project verification.",
+    title: "Verified Test Report",
+    description: "A tamper-proof, QR-coded test report is issued for compliance and project verification.",
     icon: FileCheck,
   },
 ];
@@ -252,11 +253,11 @@ const industriesServed = [
 const faqs = [
   {
     q: "What types of wood and timber can be tested at MQTL?",
-    a: "Our laboratory tests all major varieties of commercial hardwoods (Teak, Sal, Sheesham, Oak, Walnut), structural softwoods (Pine, Deodar, Blue Pine), and engineered timber products (CLT, Glulam, LVL, treated wood). We evaluate both raw timber logs/sawn timber and finished wood products.",
+    a: "Our facility tests all major varieties of commercial hardwoods (Teak, Sal, Sheesham, Oak, Walnut), structural softwoods (Pine, Deodar, Blue Pine), and engineered timber products (CLT, Glulam, LVL, treated wood). We evaluate both raw timber logs/sawn timber and finished wood products.",
   },
   {
     q: "Why is moisture content testing critical for structural timber?",
-    a: "Timber is hygroscopic and expands or contracts with changes in atmospheric humidity. High moisture content drastically reduces compressive and bending strength, causes dimensional distortion (warping, cupping, bowing), and creates ideal conditions for wood-rotting fungi and termite attacks. Laboratory testing verifies whether timber has been seasoned to the equilibrium moisture content required for its end-use environment.",
+    a: "Timber is hygroscopic and expands or contracts with changes in atmospheric humidity. High moisture content drastically reduces compressive and bending strength, causes dimensional distortion (warping, cupping, bowing), and creates ideal conditions for wood-rotting fungi and termite attacks. Quality testing verifies whether timber has been seasoned to the equilibrium moisture content required for its end-use environment.",
   },
   {
     q: "How are wood and timber test results certified and reported?",
@@ -264,11 +265,11 @@ const faqs = [
   },
   {
     q: "What sample sizes are required for static bending and compression tests?",
-    a: "Standard static bending tests require clear, defect-free timber specimens measuring 50 mm × 50 mm × 750 mm. Compressive strength parallel to grain requires specimens of 50 mm × 50 mm × 200 mm. For full-size lumber pieces and custom structural components, our laboratory can accommodate tailored test spans. Contact our lab team for detailed sampling guidance.",
+    a: "Standard static bending tests require clear, defect-free timber specimens measuring 50 mm × 50 mm × 750 mm. Compressive strength parallel to grain requires specimens of 50 mm × 50 mm × 200 mm. For full-size lumber pieces and custom structural components, our testing facility can accommodate tailored test spans. Contact our lab team for detailed sampling guidance.",
   },
   {
     q: "Are MQTL test certificates accepted for commercial construction and industry projects?",
-    a: "Yes. Minu Quality Testing Laboratories Private Limited (MQTL) operates strictly under recognized quality management systems and standard test protocols. Our laboratory test reports are widely accepted by builders, developers, private EPC contractors, architects, furniture manufacturers, and quality compliance auditors across Delhi NCR, Noida, Greater Noida, and nationwide.",
+    a: "Yes. Minu Quality Testing Laboratories Private Limited (MQTL) operates strictly under recognized quality management systems and standard test protocols. Our test reports are widely accepted by builders, developers, private EPC contractors, architects, furniture manufacturers, and quality compliance auditors across Delhi NCR, Noida, Greater Noida, and nationwide.",
   },
   {
     q: "How does the Janka Ball Hardness test work?",
@@ -279,7 +280,7 @@ const faqs = [
     a: "Yes, we evaluate fire-retardant treated wood for flammability, rate of burning, flame penetration, and charring rate to verify fire safety performance.",
   },
   {
-    q: "How can I submit timber samples to MQTL Laboratory?",
+    q: "How can I submit timber samples to MQTL?",
     a: "You can deliver samples directly to our facility at Plot No. 79, Sector 155, Noida, Gautam Buddha Nagar, Uttar Pradesh 201310, India, or send them via courier with a formal testing requisition slip. Our technical team can also provide sampling guidance to ensure your specimens represent the timber batch accurately.",
   },
 ];
@@ -291,7 +292,7 @@ export default function WoodTestingPage() {
       {
         "@type": "Service",
         "@id": "https://mqtlab.com/testing/wood-testing#service",
-        name: "Wood & Timber Testing Services & Laboratory",
+        name: "Wood & Timber Testing Services",
         serviceType: "Wood & Timber Material Testing",
         provider: {
           "@type": "LocalBusiness",
@@ -337,7 +338,7 @@ export default function WoodTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Professional wood and timber testing laboratory providing moisture, bending, compression, density, and durability testing.",
+          "Professional wood and timber testing facility providing moisture, bending, compression, density, and durability testing.",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Wood Testing Parameters",
@@ -415,11 +416,11 @@ export default function WoodTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Wood &amp; Timber Testing Services &amp; Laboratory
+                Wood &amp; Timber Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate compressive strength, static bending
+                Professional testing to evaluate compressive strength, static bending
                 (MOR &amp; MOE), moisture content, wood density, hardness, and durability of solid wood
                 and timber materials for construction, furniture, and structural applications.
               </p>
@@ -463,20 +464,26 @@ export default function WoodTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Compressive Strength", "Static Bending MOR/MOE", "Moisture Content", "Specific Gravity", "Janka Hardness"]}
+                summary="Dependable evaluation of hardwoods, softwoods, pallets, and joinery timber for construction and export compliance."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/wood-testing.jpeg"
-                alt="Wood testing laboratory machinery"
+                alt="Wood testing machinery"
                 fill
                 priority
                 className="object-cover object-[center_bottom] transition-transform duration-700 hover:scale-[1.01]"
@@ -492,11 +499,11 @@ export default function WoodTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Wood &amp; Timber Testing Services &amp; Laboratory
+                  Wood &amp; Timber Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate compressive strength, static bending
+                  Professional testing to evaluate compressive strength, static bending
                   (MOR &amp; MOE), moisture content, wood density, hardness, and durability of solid wood
                   and timber materials for construction, furniture, and structural applications.
                 </p>
@@ -533,10 +540,16 @@ export default function WoodTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Compressive Strength", "Static Bending MOR/MOE", "Moisture Content", "Specific Gravity", "Janka Hardness"]}
+                  summary="Delivering verified timber test data for seasoned lumber, furniture components, and export packaging."
+                />
               </div>
             </div>
           </div>
@@ -585,7 +598,7 @@ export default function WoodTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Facility Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -600,11 +613,11 @@ export default function WoodTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Wood &amp; Timber Material Testing Laboratory
+                  Professional Wood &amp; Timber Material Testing
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable wood testing services to
+                  Our facility provides reliable wood testing services to
                   evaluate the physical and mechanical properties of timber and
                   wood-based materials used in construction, furniture
                   manufacturing, and industrial applications.
@@ -676,7 +689,7 @@ export default function WoodTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Reliable physical, mechanical, and biological evaluations carried out under calibrated laboratory conditions.
+                Reliable physical, mechanical, and biological evaluations carried out under calibrated testing conditions.
               </p>
             </div>
 
@@ -857,7 +870,7 @@ export default function WoodTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/15 border border-red-500/30 px-3.5 py-1 rounded-full">
-                Laboratory Advantage
+                Testing Advantage
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
                 Why Industry Leaders Choose MQTL
@@ -894,7 +907,7 @@ export default function WoodTestingPage() {
                   Standard Testing Protocols
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of laboratory test reports.
+                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of test reports.
                 </p>
               </div>
 
@@ -952,7 +965,7 @@ export default function WoodTestingPage() {
                   Need Reliable Wood &amp; Timber Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified test reports.
                 </p>
               </div>
 

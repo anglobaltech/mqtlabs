@@ -14,7 +14,7 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
-      setupRequired: false, // Master Super Admin mqtltech@gmail.com is active
+      setupRequired: false,
       totalUsers: Math.max(1, count),
     });
   } catch {

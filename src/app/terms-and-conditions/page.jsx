@@ -14,8 +14,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title:
-    "Terms & Conditions | Minu Quality Testing Laboratories Private Limited",
+  title: "Terms & Conditions",
   description:
     "Standard terms and conditions for testing services, sample submission, laboratory certificates, confidentiality, and client agreements at Minu Quality Testing Laboratories Private Limited.",
   alternates: {

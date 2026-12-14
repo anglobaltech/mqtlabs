@@ -62,14 +62,17 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const title = blog.metaTitle || `${blog.title} | Minu Quality Testing Laboratories`;
+  const resolvedTitle = blog.metaTitle
+    ? { absolute: blog.metaTitle }
+    : blog.title;
+  const shareTitle = blog.metaTitle || `${blog.title} | Minu Quality Testing Laboratories`;
   const description =
     blog.metaDescription ||
     blog.excerpt ||
     "Authoritative testing protocols and material evaluation from Minu Quality Testing Laboratories Private Limited, Sector 155 Noida.";
-  const ogTitle = blog.ogTitle || title;
+  const ogTitle = blog.ogTitle || shareTitle;
   const ogDescription = blog.ogDescription || description;
-  const shareImage = blog.ogImage || blog.coverImage || blog.cardImage || "/testing/laboratory-banner.png";
+  const shareImage = blog.ogImage || blog.coverImage || blog.cardImage || "https://mqtlab.com/hero-lab.jpg";
   const canonical = blog.canonicalUrl || `https://mqtlab.com/blog/${slug}`;
   const keywordsList = [
     ...(typeof blog.metaKeywords === "string"
@@ -79,7 +82,7 @@ export async function generateMetadata({ params }) {
   ];
 
   return {
-    title,
+    title: resolvedTitle,
     description,
     ...(keywordsList.length > 0 ? { keywords: Array.from(new Set(keywordsList)) } : {}),
     alternates: {
@@ -96,18 +99,30 @@ export async function generateMetadata({ params }) {
           robots: {
             index: true,
             follow: true,
+            googleBot: {
+              index: true,
+              follow: true,
+              "max-video-preview": -1,
+              "max-image-preview": "large",
+              "max-snippet": -1,
+            },
           },
         }),
     openGraph: {
       title: ogTitle,
       description: ogDescription,
       url: canonical,
+      siteName: "MQT Lab",
+      locale: "en_IN",
       type: "article",
       publishedTime: parseBlogDate(blog.publishedAt)?.toISOString(),
+      modifiedTime: parseBlogDate(blog.updatedAt || blog.publishedAt)?.toISOString(),
       authors: [blog.author || "Minu Quality Testing Laboratories Private Limited"],
       images: [
         {
           url: shareImage,
+          width: 1200,
+          height: 630,
           alt: blog.coverImageAlt || blog.title,
         },
       ],
@@ -132,6 +147,7 @@ export default async function SingleBlogPage({ params }) {
   const category = getCategoryById(blog.serviceSlug);
   const authorName = (blog.author || "").trim();
   const publishedDateObj = parseBlogDate(blog.publishedAt);
+  const modifiedDateObj = parseBlogDate(blog.updatedAt || blog.publishedAt);
   const formattedDate = publishedDateObj
     ? publishedDateObj.toLocaleDateString("en-IN", {
         day: "numeric",
@@ -165,26 +181,57 @@ export default async function SingleBlogPage({ params }) {
         "@type": "BlogPosting",
         headline: blog.title,
         description: blog.excerpt || blog.metaDescription || blog.title,
-        image: blog.ogImage || blog.coverImage || "https://mqtlab.com/testing/laboratory-banner.png",
-        author: {
-          "@type": "Organization",
-          name: blog.author || "Minu Quality Testing Laboratories Private Limited",
-          url: "https://mqtlab.com",
-        },
+        articleSection: blog.serviceCategory || "Material Testing",
+        inLanguage: "en-IN",
+        image: blog.ogImage || blog.coverImage || blog.cardImage || "https://mqtlab.com/hero-lab.jpg",
+        author: authorName
+          ? {
+              "@type": "Person",
+              name: authorName,
+            }
+          : {
+              "@type": "Organization",
+              name: "Minu Quality Testing Laboratories Private Limited",
+              url: "https://mqtlab.com",
+            },
         publisher: {
           "@type": "Organization",
           name: "Minu Quality Testing Laboratories Private Limited",
           logo: {
             "@type": "ImageObject",
-            url: "https://mqtlab.com/logo.png",
+            url: "https://mqtlab.com/mqtl-logo.png",
           },
         },
         datePublished: publishedDateObj ? publishedDateObj.toISOString() : undefined,
+        dateModified: modifiedDateObj ? modifiedDateObj.toISOString() : undefined,
         keywords: blog.metaKeywords || (Array.isArray(blog.tags) ? blog.tags.join(", ") : undefined),
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": blog.canonicalUrl || `https://mqtlab.com/blog/${blog.slug}`,
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://mqtlab.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: "https://mqtlab.com/blog",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: blog.title,
+            item: `https://mqtlab.com/blog/${blog.slug}`,
+          },
+        ],
       },
       ...(allSchemaFaqs.length > 0
         ? [

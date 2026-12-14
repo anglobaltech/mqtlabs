@@ -303,6 +303,26 @@ body {
               0 8px 16px -6px rgba(0, 0, 0, 0.05);
 }
 
+/* Topbar sliding services ticker */
+@keyframes mqtlTopbarTicker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-topbar-ticker {
+  display: flex;
+  width: max-content;
+  animation: mqtlTopbarTicker 34s linear infinite;
+}
+
+.animate-topbar-ticker:hover {
+  animation-play-state: paused;
+}
+
 /* Smooth Accordion Content Reveal */
 details[open] summary ~ * {
   animation: accordionSlideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -331,6 +351,7 @@ details summary::-webkit-details-marker {
   .animate-float,
   .animate-pulse-glow,
   .animate-ambient-glow,
+  .animate-topbar-ticker,
   .card-interactive,
   .card-interactive-red {
     opacity: 1 !important;

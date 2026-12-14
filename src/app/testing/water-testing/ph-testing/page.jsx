@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -35,11 +36,11 @@ import {
 export const metadata = {
   title: "pH Water Testing in Noida | Acidity & Alkalinity Testing – MQTL",
   description:
-    "Get professional pH water testing in Noida with electrometric analysis, calibrated digital pH meters and verified laboratory reports. Contact MQTL for water quality testing.",
+    "Get professional pH water testing in Noida with electrometric analysis, calibrated digital pH meters and verified test reports. Contact MQTL for water quality testing.",
   keywords: [
     "pH Water Testing in Noida",
     "pH Water Testing Services",
-    "Water pH Testing Laboratory",
+    "Water pH Testing Services",
     "Acidity & Alkalinity Testing",
     "Drinking Water pH Testing",
     "Construction Water pH Testing",
@@ -66,7 +67,7 @@ export const metadata = {
   openGraph: {
     title: "pH Water Testing in Noida | Acidity & Alkalinity Testing – MQTL",
     description:
-      "Professional pH water testing laboratory in Noida providing electrometric acidity and alkalinity analysis, calibrated instrumentation, and verified laboratory test reports.",
+      "Professional pH water testing facility in Noida providing electrometric acidity and alkalinity analysis, calibrated instrumentation, and verified test reports.",
     url: "https://mqtlab.com/testing/water-testing/ph-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -74,7 +75,7 @@ export const metadata = {
         url: "/waterTesting1.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL pH Water Testing Laboratory Noida",
+        alt: "MQTL pH Water Testing Noida",
       },
     ],
     locale: "en_IN",
@@ -84,7 +85,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "pH Water Testing in Noida | Acidity & Alkalinity Testing – MQTL",
     description:
-      "Professional pH water testing in Noida with electrometric analysis, calibrated digital pH meters and verified laboratory test reports.",
+      "Professional pH water testing in Noida with electrometric analysis, calibrated digital pH meters and verified test reports.",
     images: ["/waterTesting1.jpg"],
   },
 };
@@ -171,7 +172,7 @@ const phSteps = [
   {
     step: "01",
     title: "Sample Receipt & Logging",
-    desc: "Samples are logged, checked for proper sealing and container integrity, and assigned a laboratory tracking code.",
+    desc: "Samples are logged, checked for proper sealing and container integrity, and assigned a sample tracking code.",
   },
   {
     step: "02",
@@ -190,8 +191,8 @@ const phSteps = [
   },
   {
     step: "05",
-    title: "Laboratory-Verified Test Report",
-    desc: "Results are reviewed against applicable reference standards and issued as a verified laboratory test report with a QR code.",
+    title: "Verified Test Report",
+    desc: "Results are reviewed against applicable reference standards and issued as a verified test report with a QR code.",
   },
 ];
 
@@ -210,7 +211,7 @@ const faqs = [
   },
   {
     q: "How should water samples be collected and submitted for pH testing?",
-    a: "Water samples should be collected in clean, suitable polyethylene or glass containers, securely sealed, and protected from contamination. Exposure to atmospheric carbon dioxide can alter sample pH over time, so samples should be transported promptly to the laboratory and analyzed as soon as practicable.",
+    a: "Water samples should be collected in clean, suitable polyethylene or glass containers, securely sealed, and protected from contamination. Exposure to atmospheric carbon dioxide can alter sample pH over time, so samples should be transported promptly to our testing facility and analyzed as soon as practicable.",
   },
   {
     q: "Is pH 7.0 always the exact neutral point for water?",
@@ -275,7 +276,7 @@ export default function PhTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Professional pH water testing services in Noida offering electrometric analysis, calibrated digital instrumentation, and verified laboratory test reports.",
+          "Professional pH water testing services in Noida offering electrometric analysis, calibrated digital instrumentation, and verified test reports.",
       },
       {
         "@type": "BreadcrumbList",
@@ -386,14 +387,20 @@ export default function PhTestingPage() {
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Potable Water", "Concrete Mixing", "Boiler Feedwater", "RO Systems", "Effluents"]}
+                summary="0.01 pH electrometric resolution with certified buffer calibration and QR-verified reporting."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:block relative w-full aspect-[2.75/1] min-h-[380px] max-h-[500px] overflow-hidden">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center overflow-hidden">
             <Image
               src="/testing/ph-testing-services.png"
-              alt="pH Water Testing Services Laboratory"
+              alt="pH Water Testing Services"
               fill
               priority
               className="object-cover object-center transition-transform duration-700 hover:scale-[1.01]"
@@ -447,6 +454,12 @@ export default function PhTestingPage() {
                     <span className="text-xs font-semibold text-white">Verified Reports</span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Potable Water", "Concrete Mixing", "Boiler Feedwater", "RO Systems", "Effluent Discharge"]}
+                  summary="0.01 pH resolution with certified buffer calibration and transparent, QR-verified test reports."
+                />
               </div>
             </div>
           </div>
@@ -499,7 +512,7 @@ export default function PhTestingPage() {
               <div className="md:col-span-5 relative h-[320px] sm:h-[320px] rounded-2xl overflow-hidden shadow-md border border-gray-100 group">
                 <Image
                   src="/testing/ph-testing-about-banner.png"
-                  alt="Laboratory chemist performing electrometric pH testing"
+                  alt="Analyst performing electrometric pH testing"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -658,7 +671,7 @@ export default function PhTestingPage() {
                   Automatic Temperature Compensation
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                  The laboratory uses digital pH meters equipped with temperature sensors to compensate for the temperature-dependent response of the pH electrode. Sample temperature is monitored and recorded during analysis. ATC improves measurement consistency but does not automatically convert the sample&apos;s actual pH to its value at 25°C.
+                  Our facility uses digital pH meters equipped with temperature sensors to compensate for the temperature-dependent response of the pH electrode. Sample temperature is monitored and recorded during analysis. ATC improves measurement consistency but does not automatically convert the sample&apos;s actual pH to its value at 25°C.
                 </p>
                 <div className="text-[11px] font-bold text-sky-800 bg-sky-50 px-2.5 py-1 rounded inline-block">
                   Temperature-Compensated Measurement
@@ -702,12 +715,12 @@ export default function PhTestingPage() {
           </div>
         </section>
 
-        {/* Sample Collection Requirements (New Dedicated Section) */}
+        {/* Sample Collection Requirements */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 border border-sky-200 px-3.5 py-1 rounded-full">
-                Laboratory Best Practice
+                Testing Best Practice
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">
                 Sample Collection Requirements for pH Testing
@@ -760,7 +773,7 @@ export default function PhTestingPage() {
                   <Clock className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-slate-900 text-sm mb-2 group-hover:text-[#05526e] transition-colors">
-                  Prompt Laboratory Dispatch
+                  Prompt Sample Dispatch
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Samples should be transported promptly and analyzed as soon as practicable after collection because temperature changes and dissolved gas equilibria can alter measured pH.
@@ -770,7 +783,7 @@ export default function PhTestingPage() {
           </div>
         </section>
 
-        {/* Testing Standards & Analytical References (New Dedicated Section) */}
+        {/* Testing Standards & Analytical References */}
         <section className="py-14 sm:py-20 bg-[#f8fafc] border-y border-slate-200/70 reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -782,7 +795,7 @@ export default function PhTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-2xl mx-auto mt-2">
-                Analytical protocols and quality benchmarks referenced by our laboratory for water and wastewater testing.
+                Analytical protocols and quality benchmarks referenced by our facility for water and wastewater testing.
               </p>
             </div>
 
@@ -837,7 +850,7 @@ export default function PhTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Laboratory Testing Procedure
+                Testing Procedure
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
@@ -870,7 +883,7 @@ export default function PhTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/15 border border-red-500/30 px-3.5 py-1 rounded-full">
-                Laboratory Advantage
+                Testing Advantage
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
                 Why Choose MQTL for Water Testing
@@ -976,7 +989,7 @@ export default function PhTestingPage() {
                   Schedule Your pH Water Test Today
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Submit your water samples to our laboratory in Noida for professional testing and laboratory reports.
+                  Submit your water samples to our Noida facility for professional testing and verified reports.
                 </p>
               </div>
 

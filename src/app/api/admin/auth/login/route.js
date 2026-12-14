@@ -16,7 +16,7 @@ export async function POST(req) {
 
     const cleanEmail = email.trim().toLowerCase();
 
-    // ── FETCH DYNAMICALLY FROM FIRESTORE 'users' / 'users ' COLLECTION ──
+    // Fetch user account from Firestore 'users' collection
     let snapshot;
     try {
       const usersRef = collection(db, "users");
@@ -60,8 +60,7 @@ export async function POST(req) {
         return NextResponse.json(
           {
             success: false,
-            message:
-              "Firestore Rules Locked: Firebase Console > Firestore Database > Rules tab mein 'allow read, write: if true;' paste karke Publish karein taaki app aapki 'users' collection se authenticate kar sake.",
+            message: "Database access is restricted. Please verify Firestore security rules.",
           },
           { status: 403 }
         );
@@ -90,9 +89,7 @@ export async function POST(req) {
       );
     }
 
-    // Dynamic password verification:
-    // 1. Matches direct plaintext password (e.g. password: "mqtl@#7950" as stored in UID001)
-    // 2. OR matches hashed password (passwordHash + salt)
+    // Verify password against PBKDF2 hash or legacy stored credential
     const storedPass = userData.password || userData["password "] || userData["password"];
     let isPasswordValid = false;
     if (storedPass && String(storedPass).trim() === String(password).trim()) {

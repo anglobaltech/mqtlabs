@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -29,12 +30,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Water Testing Services & Laboratory in India | MQTL",
+  title: "Water Testing Services in India | MQTL",
   description:
-    "Leading water testing laboratory in Noida, Delhi NCR. Quality-controlled testing for drinking water, construction water, TDS, pH, microbial, and chemical analysis.",
+    "Leading water testing facility in Noida, Delhi NCR. Quality-controlled testing for drinking water, construction water, TDS, pH, microbial, and chemical analysis.",
   keywords: [
     "Water Testing Services",
-    "Water Testing Laboratory",
+    "Water Testing Facility",
     "Drinking Water Testing Lab Noida",
     "Construction Water Testing Delhi NCR",
     "Water TDS Test",
@@ -42,7 +43,7 @@ export const metadata = {
     "Microbiological Water Testing",
     "Water Hardness Test",
     "Borewell Water Testing Lab",
-    "Effluent Water Testing Laboratory",
+    "Effluent Water Testing Services",
     "Minu Quality Testing Laboratories Private Limited",
     "MQTL Lab",
   ],
@@ -63,7 +64,7 @@ export const metadata = {
   openGraph: {
     title: "Water Testing Services & Quality Lab - MQTL",
     description:
-      "Professional water testing laboratory providing drinking water, construction water, chemical, and microbiological testing in Delhi NCR.",
+      "Professional water testing facility providing drinking water, construction water, chemical, and microbiological testing in Delhi NCR.",
     url: "https://mqtlab.com/testing/water-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -71,7 +72,7 @@ export const metadata = {
         url: "/waterTesting1.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Water Testing Laboratory Noida",
+        alt: "MQTL Water Testing Noida",
       },
     ],
     locale: "en_IN",
@@ -81,7 +82,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Water Testing Services & Quality Lab - MQTL",
     description:
-      "Professional water testing laboratory providing comprehensive chemical, physical, and microbiological water evaluations.",
+      "Professional water testing facility providing comprehensive chemical, physical, and microbiological water evaluations.",
     images: ["/waterTesting1.jpg"],
   },
 };
@@ -186,7 +187,7 @@ const processSteps = [
     step: "02",
     title: "Sample Logging",
     description:
-      "Immediate sample registration, cold-chain verification, and physical inspection in the laboratory.",
+      "Immediate sample registration, cold-chain verification, and physical inspection at our facility.",
   },
   {
     step: "03",
@@ -196,7 +197,7 @@ const processSteps = [
   },
   {
     step: "04",
-    title: "Laboratory Report",
+    title: "Verified Test Report",
     description:
       "Comprehensive test report review by quality managers with digital QR-verification.",
   },
@@ -275,7 +276,7 @@ const faqs = [
     a: "Water used in concrete mixing and curing directly affects setting time and compressive strength. Excess chlorides cause steel reinforcement corrosion, while excess sulfates and organic matter degrade cement hydration and cause structural cracking over time.",
   },
   {
-    q: "How much water sample is needed for laboratory testing?",
+    q: "How much water sample is needed for testing?",
     a: "For general physical and chemical analysis, a minimum of 2 liters of water in a clean, rinsed plastic container is recommended. For microbiological analysis, an additional 500 ml collected in a sterile glass or autoclaved plastic bottle is required.",
   },
   {
@@ -287,12 +288,12 @@ const faqs = [
     a: "Groundwater composition changes with seasonal water table variations, industrial runoff, and agricultural activity. It is strongly advised to test borewell water at least once every 6 to 12 months, especially before and after monsoon seasons.",
   },
   {
-    q: "How can I submit water samples to MQTL Laboratory?",
+    q: "How can I submit water samples to MQTL?",
     a: "You can deliver water samples directly to our facility at Plot No. 79, Sector 155, Noida, Gautam Buddha Nagar, Uttar Pradesh 201310, India, or send them via courier with a formal testing requisition slip. For microbiological testing, samples should be delivered promptly following collection.",
   },
   {
-    q: "Does MQTL provide laboratory test reports with digital verification?",
-    a: "Yes. All test reports issued by MQTL Laboratory include measured values alongside reference quality benchmarks and an encrypted QR code for instant digital verification.",
+    q: "Does MQTL provide test reports with digital verification?",
+    a: "Yes. All test reports issued by MQTL include measured values alongside reference quality benchmarks and an encrypted QR code for instant digital verification.",
   },
 ];
 
@@ -303,7 +304,7 @@ export default function WaterTestingPage() {
       {
         "@type": "Service",
         "@id": "https://mqtlab.com/testing/water-testing#service",
-        name: "Water Testing Services & Quality Analysis Laboratory",
+        name: "Water Testing Services & Quality Analysis",
         serviceType: "Water & Environmental Quality Testing",
         provider: {
           "@type": "LocalBusiness",
@@ -349,7 +350,7 @@ export default function WaterTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Professional water testing laboratory providing drinking water, construction water, chemical, and microbiological water analysis.",
+          "Professional water testing facility providing drinking water, construction water, chemical, and microbiological water analysis.",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Water Testing Parameters",
@@ -427,11 +428,11 @@ export default function WaterTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Water Testing Services &amp; Quality Analysis Laboratory
+                Water Testing Services &amp; Quality Analysis
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Reliable laboratory testing to evaluate chemical parameters, physical purity,
+                Reliable testing to evaluate chemical parameters, physical purity,
                 microbiological safety, heavy metals, and potability of drinking water,
                 construction water, and industrial wastewater.
               </p>
@@ -475,20 +476,26 @@ export default function WaterTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["pH & Alkalinity", "TDS & Hardness", "Chloride & Sulfate", "Heavy Metals", "Microbial Screening"]}
+                summary="Drinking water, borewell, construction batching, and industrial effluent analysis with QR-verified reports."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/water-testing-services.png"
-                alt="Water testing laboratory equipment and analysis"
+                alt="Water testing equipment and analysis"
                 fill
                 priority
                 className="object-cover object-[center_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -504,11 +511,11 @@ export default function WaterTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Water Testing Services &amp; Quality Analysis Laboratory
+                  Water Testing Services &amp; Quality Analysis
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Reliable laboratory testing to evaluate chemical parameters, physical purity,
+                  Reliable testing to evaluate chemical parameters, physical purity,
                   microbiological safety, heavy metals, and potability of drinking water,
                   construction water, and industrial wastewater.
                 </p>
@@ -545,10 +552,16 @@ export default function WaterTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["pH & Alkalinity", "TDS & Hardness", "Chloride & Sulfate", "Heavy Metals", "Microbial Screening"]}
+                  summary="Covering drinking water, borewell sources, concrete mixing water, and effluents with QR-verified reports."
+                />
               </div>
             </div>
           </div>
@@ -597,7 +610,7 @@ export default function WaterTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Facility Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -612,11 +625,11 @@ export default function WaterTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Water Quality Testing &amp; Environmental Laboratory
+                  Professional Water Quality &amp; Environmental Testing
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides comprehensive water quality testing services to
+                  Our facility provides comprehensive water quality testing services to
                   evaluate physical, chemical, and microbiological parameters of water
                   used in drinking, civil construction, food processing, and industrial applications.
                 </p>
@@ -803,7 +816,7 @@ export default function WaterTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Chemical, physical, and biological water quality evaluations performed under controlled laboratory conditions.
+                Chemical, physical, and biological water quality evaluations performed under controlled testing conditions.
               </p>
             </div>
 
@@ -885,7 +898,7 @@ export default function WaterTestingPage() {
                   Water quality testing is essential across every sector of modern infrastructure.
                   From ensuring that construction batching water doesn't corrode structural reinforcement,
                   to confirming drinking water potability in corporate campuses and verifying
-                  environmental discharge limits for industrial manufacturing plants, our laboratory
+                  environmental discharge limits for industrial manufacturing plants, our facility
                   provides reliable, standards-compliant test results.
                 </p>
 
@@ -1003,7 +1016,7 @@ export default function WaterTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/15 border border-red-500/30 px-3.5 py-1 rounded-full">
-                Laboratory Advantage
+                Testing Advantage
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
                 Why Industry Leaders Choose MQTL
@@ -1030,7 +1043,7 @@ export default function WaterTestingPage() {
                   QR-Verified Digital Reports
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Tamper-proof laboratory test reports with unique QR codes for instant online verification by auditors, authorities, and clients.
+                  Tamper-proof test reports with unique QR codes for instant online verification by auditors, authorities, and clients.
                 </p>
               </div>
 
@@ -1040,7 +1053,7 @@ export default function WaterTestingPage() {
                   Standard Testing Protocols
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of laboratory test reports.
+                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of test reports.
                 </p>
               </div>
 
@@ -1101,7 +1114,7 @@ export default function WaterTestingPage() {
                   Need Professional Water Quality Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our laboratory experts in Noida to schedule water sample testing, request parameter packages, or obtain verified digital test reports.
+                  Connect with our technical experts in Noida to schedule water sample testing, request parameter packages, or obtain verified digital test reports.
                 </p>
               </div>
 

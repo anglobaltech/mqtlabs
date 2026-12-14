@@ -39,9 +39,11 @@ export const metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "https://mqtlab.com",
+  icons: {
+    icon: "/mqtl-logo.png",
+    apple: "/mqtl-logo.png",
   },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title:
       "Minu Quality Testing Laboratories Private Limited | Material Testing Experts",
@@ -51,7 +53,7 @@ export const metadata = {
     siteName: "MQT Lab",
     images: [
       {
-        url: "/testing/laboratory-banner.png",
+        url: "/hero-lab.jpg",
         width: 1200,
         height: 630,
         alt: "Minu Quality Testing Laboratories Facility Noida",
@@ -66,7 +68,7 @@ export const metadata = {
       "Minu Quality Testing Laboratories Private Limited | Noida & Delhi NCR",
     description:
       "Professional testing services for construction, timber, water, and industrial materials at Plot 79, Sector 155, Noida.",
-    images: ["/testing/laboratory-banner.png"],
+    images: ["/hero-lab.jpg"],
   },
   robots: {
     index: true,
@@ -101,6 +103,15 @@ const organizationSchema = {
         url: "https://mqtlab.com/mqtl-logo.png",
         width: 512,
         height: 512,
+      },
+      email: "info@mqtlab.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Plot No. 79, Sector 155",
+        addressLocality: "Noida",
+        addressRegion: "Uttar Pradesh",
+        postalCode: "201310",
+        addressCountry: "IN",
       },
       contactPoint: {
         "@type": "ContactPoint",

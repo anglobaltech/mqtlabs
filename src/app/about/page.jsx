@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us | Minu Quality Testing Laboratories Private Limited",
+  title: "About Us",
   description:
     "Learn about Minu Quality Testing Laboratories Private Limited (MQTL) — a dedicated material testing laboratory located at Plot No. 79, Sector 155, Noida. We deliver reliable, verified testing services for wood, plywood, water, furniture, cement, soil, aggregates, hinges, and paver blocks across Delhi NCR and nationwide.",
   keywords: [
@@ -53,7 +53,7 @@ export const metadata = {
     siteName: "Minu Quality Testing Laboratories Private Limited",
     images: [
       {
-        url: "/testing/laboratory-banner.png",
+        url: "/hero-lab.jpg",
         width: 1200,
         height: 630,
         alt: "MQTL Laboratory Testing Bay",
@@ -67,7 +67,7 @@ export const metadata = {
     title: "About Minu Quality Testing Laboratories Private Limited",
     description:
       "Independent testing laboratory in Sector 155, Noida delivering verified test reports.",
-    images: ["/testing/laboratory-banner.png"],
+    images: ["/hero-lab.jpg"],
   },
 };
 

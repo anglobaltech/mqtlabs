@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -32,17 +33,17 @@ import {
 export const metadata = {
   title: "TDS Water Testing Services & Total Dissolved Solids Lab | MQTL",
   description:
-    "Quality-controlled Total Dissolved Solids (TDS) water testing laboratory in Greater Noida, Delhi NCR. Gravimetric drying at 180°C and conductivity analysis for drinking, RO, and utility water.",
+    "Quality-controlled Total Dissolved Solids (TDS) water testing facility in Greater Noida, Delhi NCR. Gravimetric drying at 180°C and conductivity analysis for drinking, RO, and utility water.",
   keywords: [
     "TDS Water Testing Services",
-    "Total Dissolved Solids Laboratory",
+    "Total Dissolved Solids Testing",
     "Water TDS Test Noida",
     "TDS Testing for Drinking Water",
     "Construction Water TDS Testing",
     "RO Water TDS Verification",
     "Gravimetric Water Testing",
     "Borewell Water TDS Testing",
-    "Water Testing Laboratory Delhi NCR",
+    "Water Testing Services Delhi NCR",
     "Minu Quality Testing Laboratories Private Limited",
     "MQTL Lab",
   ],
@@ -61,9 +62,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "TDS Water Testing Services & Laboratory - MQTL",
+    title: "TDS Water Testing Services - MQTL",
     description:
-      "Professional Total Dissolved Solids (TDS) water testing laboratory providing gravimetric and conductivity analysis in Greater Noida, Delhi NCR.",
+      "Professional Total Dissolved Solids (TDS) water testing facility providing gravimetric and conductivity analysis in Greater Noida, Delhi NCR.",
     url: "https://mqtlab.com/testing/water-testing/tds-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -71,7 +72,7 @@ export const metadata = {
         url: "/waterTesting1.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL TDS Water Testing Laboratory Noida",
+        alt: "MQTL TDS Water Testing Noida",
       },
     ],
     locale: "en_IN",
@@ -79,9 +80,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TDS Water Testing Services & Laboratory - MQTL",
+    title: "TDS Water Testing Services - MQTL",
     description:
-      "Laboratory TDS water testing providing gravimetric and electrical conductivity analysis for drinking, RO, and utility water.",
+      "TDS water testing providing gravimetric and electrical conductivity analysis for drinking, RO, and utility water.",
     images: ["/waterTesting1.jpg"],
   },
 };
@@ -90,7 +91,7 @@ const tdsLevels = [
   {
     range: "< 50 mg/L",
     rating: "Very Low Mineral Water",
-    suitability: "Demineralized water, laboratory rinse, condensate, and specialized industrial processes.",
+    suitability: "Demineralized water, analytical rinse, condensate, and specialized industrial processes.",
     flavor: "Often described as flat or bland in taste; minimal dissolved mineral presence.",
   },
   {
@@ -187,7 +188,7 @@ const tdsSteps = [
   },
   {
     step: "05",
-    title: "Laboratory Test Report",
+    title: "Verified Test Report",
     desc: "Desiccation in a controlled desiccator, precision weighing on an analytical balance, and delivery of a documented test report.",
   },
 ];
@@ -202,8 +203,8 @@ const faqs = [
     a: "Standard drinking water specifications recognize an acceptable baseline of 500 mg/L for dissolved solids, with a permissible ceiling of 2,000 mg/L where no alternate water source is available. Water with TDS between 150 and 300 mg/L may be acceptable from a taste perspective for some consumers, though actual taste depends on mineral composition and individual preference. Water exceeding 2,000 mg/L generally requires treatment before use.",
   },
   {
-    q: "How does the laboratory gravimetric method differ from handheld digital TDS meters?",
-    a: "Handheld TDS meters do not weigh physical solids; they measure Electrical Conductivity (EC) and apply an assumed conversion multiplier (commonly 0.5 to 0.7). Because actual conversion factors depend on the specific dissolved ions present, proxy readings can deviate noticeably. The laboratory gravimetric method filters the sample, evaporates the filtrate, and dries the residue at 180°C to constant mass on an analytical balance (0.0001 g readability) to determine actual mass.",
+    q: "How does the gravimetric method differ from handheld digital TDS meters?",
+    a: "Handheld TDS meters do not weigh physical solids; they measure Electrical Conductivity (EC) and apply an assumed conversion multiplier (commonly 0.5 to 0.7). Because actual conversion factors depend on the specific dissolved ions present, proxy readings can deviate noticeably. The gravimetric method filters the sample, evaporates the filtrate, and dries the residue at 180°C to constant mass on an analytical balance (0.0001 g readability) to determine actual mass.",
   },
   {
     q: "Why is TDS testing relevant for construction and concrete mixing water?",
@@ -214,8 +215,8 @@ const faqs = [
     a: "By measuring TDS in both the untreated feed water and the treated permeate, the dissolved solids rejection rate can be estimated: [1 - (Permeate TDS / Feed TDS)] × 100%. Commercial and domestic RO systems typically achieve 90% to 98% rejection under normal operating conditions. A significant decline may indicate membrane scaling, fouling, or seal failure. Electrical conductivity is also widely used for routine ongoing monitoring.",
   },
   {
-    q: "How much water sample is required for laboratory TDS testing?",
-    a: "A sample volume of approximately 500 mL to 1 liter collected in a clean, rinsed plastic or glass container is recommended. The container should be filled with minimal headspace, securely capped, and submitted promptly to our laboratory for analysis.",
+    q: "How much water sample is required for TDS testing?",
+    a: "A sample volume of approximately 500 mL to 1 liter collected in a clean, rinsed plastic or glass container is recommended. The container should be filled with minimal headspace, securely capped, and submitted promptly to our facility for analysis.",
   },
 ];
 
@@ -272,7 +273,7 @@ export default function TdsTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Total Dissolved Solids (TDS) water testing laboratory utilizing gravimetric oven drying at 180°C and electrical conductivity for drinking, RO, and utility water.",
+          "Total Dissolved Solids (TDS) water testing facility utilizing gravimetric oven drying at 180°C and electrical conductivity for drinking, RO, and utility water.",
       },
       {
         "@type": "BreadcrumbList",
@@ -348,7 +349,7 @@ export default function TdsTestingPage() {
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                MQTL provides laboratory testing to determine the total dissolved solids (TDS) concentration in water samples. Gravimetric analysis measures the mass of residue remaining after a filtered sample is evaporated and dried under specified conditions.
+                MQTL provides analytical testing to determine the total dissolved solids (TDS) concentration in water samples. Gravimetric analysis measures the mass of residue remaining after a filtered sample is evaporated and dried under specified conditions.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-5 animate-fade-in-up animation-delay-300">
@@ -383,14 +384,20 @@ export default function TdsTestingPage() {
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["180°C Gravimetric", "RO Rejection Audit", "Borewell Water", "Construction Mixing", "Conductivity"]}
+                summary="0.0001 g analytical balance weighing for reliable drinking, RO, and industrial water evaluation."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:block relative w-full aspect-[2.75/1] min-h-[400px] max-h-[480px] overflow-hidden">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center overflow-hidden">
             <Image
               src="/testing/tds-water-testing-banner.png"
-              alt="TDS Water Testing Services Laboratory"
+              alt="TDS Water Testing Services"
               fill
               priority
               className="object-cover object-center transition-transform duration-700 hover:scale-[1.01]"
@@ -411,7 +418,7 @@ export default function TdsTestingPage() {
                 </h1>
 
                 <p className="text-slate-200 text-sm xl:text-[15px] leading-relaxed mb-6 animate-fade-in-up animation-delay-200">
-                  Quality-controlled laboratory testing to assess dissolved mineral content, compare water sources, monitor RO treatment performance, and support residential and industrial water quality monitoring.
+                  Quality-controlled testing to assess dissolved mineral content, compare water sources, monitor RO treatment performance, and support residential and industrial water quality monitoring.
                 </p>
 
                 <div className="flex items-center gap-3.5 mb-6 animate-fade-in-up animation-delay-300">
@@ -441,9 +448,15 @@ export default function TdsTestingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span className="text-xs font-semibold text-white">Laboratory Reports</span>
+                    <span className="text-xs font-semibold text-white">Verified Test Reports</span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["180°C Gravimetric", "RO Rejection Audit", "Borewell Water", "Construction Mixing", "EC Correlation"]}
+                  summary="Precision 0.0001 g balance weighing for drinking water, RO membranes, and industrial water monitoring."
+                />
               </div>
             </div>
           </div>
@@ -496,7 +509,7 @@ export default function TdsTestingPage() {
               <div className="md:col-span-5 relative h-[220px] sm:h-[300px] rounded-2xl overflow-hidden shadow-md border border-gray-100 group">
                 <Image
                   src="/testing/tds-ph-water-testing.png"
-                  alt="Laboratory chemist performing filtration for TDS testing"
+                  alt="Analyst performing filtration for TDS testing"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -600,11 +613,11 @@ export default function TdsTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Laboratory Gravimetric TDS Analysis
+                Gravimetric TDS Analysis
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Conducted using vacuum filtration, analytical laboratory ovens, and calibrated 0.0001 g balances.
+                Conducted using vacuum filtration, analytical drying ovens, and calibrated 0.0001 g balances.
               </p>
             </div>
 
@@ -617,7 +630,7 @@ export default function TdsTestingPage() {
                   Gravimetric Mass Determination
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                  Unlike handheld conductivity meters that estimate TDS using proxy conversion multipliers, laboratory gravimetric testing measures the actual physical mass of dry residue on a 4-decimal analytical balance with 0.0001 g readability.
+                  Unlike handheld conductivity meters that estimate TDS using proxy conversion multipliers, gravimetric testing measures the actual physical mass of dry residue on a 4-decimal analytical balance with 0.0001 g readability.
                 </p>
                 <div className="text-[11px] font-bold text-cyan-800 bg-cyan-50 px-2.5 py-1 rounded inline-block">
                   Gravimetric Measurement
@@ -696,7 +709,7 @@ export default function TdsTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Our 5-Step Laboratory Testing Workflow
+                Our 5-Step Testing Workflow
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
@@ -768,7 +781,7 @@ export default function TdsTestingPage() {
                   Schedule Your TDS Water Test Today
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Submit your water samples to our laboratory in Greater Noida for quality-controlled gravimetric analysis and detailed laboratory test reports.
+                  Submit your water samples to our Greater Noida facility for quality-controlled gravimetric analysis and detailed test reports.
                 </p>
               </div>
 
@@ -799,7 +812,7 @@ export default function TdsTestingPage() {
                 Frequently Asked Questions About TDS Water Testing
               </h2>
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Technical answers on test procedures, RO membrane performance, drinking water baselines, and laboratory methods.
+                Technical answers on test procedures, RO membrane performance, drinking water baselines, and analytical methods.
               </p>
             </div>
 

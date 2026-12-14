@@ -31,6 +31,7 @@ import {
   Sofa,
   HelpCircle,
   ChevronDown,
+  ChevronRight,
   PhoneCall,
   FileText,
   Check,
@@ -53,7 +54,7 @@ import {
   Calendar,
 } from "lucide-react";
 
-// Homepage FAQ Dataset (Verified, technically accurate, zero copyright infringement, zero IS code clutter)
+// Homepage FAQ Dataset
 const homeFaqs = [
   {
     id: 1,
@@ -122,83 +123,74 @@ const testingDisciplines = [
   {
     name: "Wood & Timber Testing",
     link: "/testing/wood-testing",
+    image: "/testing/wood-card.png",
     icon: Trees,
-    tag: "Physical & Mechanical",
     description:
-      "Moisture content, oven-dry density, compressive strength parallel/perpendicular to grain, and static bending (MOR & MOE).",
-    highlights: ["Moisture Equilibrium", "Static Bending MOR/MOE", "Shear Strength"],
+      "Evaluate strength, moisture, and structural performance of wood.",
   },
   {
-    name: "Plywood & Panel Board Testing",
+    name: "Plywood & Panel Testing",
     link: "/testing/plywood-testing",
+    image: "/testing/plywood-card.png",
     icon: Layers,
-    tag: "Bonding & Durability",
     description:
-      "Glue shear strength in dry state, resistance to boiling water (BWR), moisture resistance, and flexural stiffness across commercial and marine grades.",
-    highlights: ["Boiling Water Proof", "Glue Line Shear", "Tensile Cleavage"],
+      "Test bonding, strength, and water resistance of plywood and panels.",
   },
   {
     name: "Water Quality Testing",
     link: "/testing/water-testing",
+    image: "/testing/tds-ph-water-testing.png",
     icon: Droplet,
-    tag: "Potability & Concrete",
     description:
-      "Potable drinking water compliance, concrete mixing and curing water suitability, total dissolved solids (TDS), pH, and chemical assays.",
-    highlights: ["Drinking Water Potability", "Concrete Curing Water", "TDS & Hardness"],
+      "Comprehensive testing for potable, construction, and process water.",
   },
   {
-    name: "Geotechnical Soil Testing",
-    link: "/testing/soil-testing",
-    icon: Mountain,
-    tag: "Civil & Foundation",
+    name: "Furniture Testing",
+    link: "/testing/furniture-testing",
+    image: "/testing/furniture-testing-about-banner.png",
+    icon: Armchair,
     description:
-      "Particle size distribution, Atterberg limits, standard proctor compaction (OMC & MDD), direct shear, and California Bearing Ratio (CBR).",
-    highlights: ["CBR & Subgrade Rating", "Direct Shear Test", "Compaction OMC/MDD"],
+      "Assess strength, stability, and durability of furniture products.",
+  },
+  {
+    name: "Hinges Testing",
+    link: "/testing/hinges-testing",
+    image: "/testing/hinges-testing.png",
+    icon: Settings,
+    description:
+      "Performance and durability testing for various hinge types.",
   },
   {
     name: "Cement Testing",
     link: "/testing/cement-testing",
+    image: "/testing/cement-testing-services.png",
     icon: Building2,
-    tag: "Binding Materials",
     description:
-      "Mortar cube compressive strength at 3, 7, and 28 days, Vicat setting time, Le Chatelier soundness, and Blaine fineness for OPC and PPC cements.",
-    highlights: ["3, 7, 28-Day Strength", "Vicat Setting Time", "Soundness & Blaine"],
+      "Evaluate physical and chemical properties of cement.",
+  },
+  {
+    name: "Soil Testing",
+    link: "/testing/soil-testing",
+    image: "/testing/soil-services.png",
+    icon: Mountain,
+    description:
+      "Analyze soil properties for safe and stable construction.",
   },
   {
     name: "Aggregates Testing",
     link: "/testing/aggregates-testing",
+    image: "/testing/aggregate-testing-services.png",
     icon: Boxes,
-    tag: "Coarse & Fine Aggregates",
     description:
-      "Aggregate crushing value (ACV), 10% fines value, aggregate impact value (AIV), Los Angeles abrasion, and flakiness & elongation indices.",
-    highlights: ["Crushing & Impact Value", "Los Angeles Abrasion", "Gradation & Sieve"],
-  },
-  {
-    name: "Architectural Hinges Testing",
-    link: "/testing/hinges-testing",
-    icon: Settings,
-    tag: "Hardware & Fittings",
-    description:
-      "Endurance cycling (up to 50,000+ continuous cycles), static load bearing, lateral/vertical deflection, and neutral salt spray corrosion.",
-    highlights: ["50,000+ Cycles", "Static Load Rating", "Salt Spray Resistance"],
+      "Check physical and mechanical properties of coarse and fine aggregates.",
   },
   {
     name: "Concrete Paver Block Testing",
     link: "/testing/concrete-paver-block-testing",
+    image: "/testing/concrete-block-testing-services.png",
     icon: Blocks,
-    tag: "Precast & Paving",
     description:
-      "Compressive strength, splitting tensile strength, 24-hour water absorption, and thickness/planeness verification for heavy-traffic paving units.",
-    highlights: ["Compressive Load Capacity", "Water Absorption %", "Tensile Splitting"],
-  },
-  {
-    name: "Furniture & Seating Testing",
-    link: "/testing/furniture-testing",
-    icon: Sofa,
-    tag: "Structural & Ergonomics",
-    description:
-      "Static weight testing, cyclic seat and backrest durability, drop impact resistance, and structural stability for office and residential furniture.",
-    highlights: ["Static Overload Test", "Cyclic Backrest Fatigue", "Stability & Drop Test"],
+      "Assess strength, water absorption, and durability of paver blocks.",
   },
 ];
 
@@ -591,387 +583,465 @@ const HomePage = ({ latestBlogs = [] }) => {
     }
   };
 
+  const heroServiceCards = [
+    {
+      title: "Wood\nTesting",
+      href: "/testing/wood-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12L17 6L31 12L19 18L5 12Z" />
+          <path d="M5 12V16L19 22L31 16V12" />
+          <path d="M5 19V23L19 29L31 23V19" />
+          <path d="M19 18V29" />
+        </svg>
+      ),
+    },
+    {
+      title: "Plywood\nTesting",
+      href: "/testing/plywood-testing",
+      icon: <Layers className="w-8 h-8 text-[#0b3563]" strokeWidth={1.65} />,
+    },
+    {
+      title: "Water\nTesting",
+      href: "/testing/water-testing",
+      icon: <Droplet className="w-8 h-8 text-[#0b3563]" strokeWidth={1.65} />,
+    },
+    {
+      title: "Furniture\nTesting",
+      href: "/testing/furniture-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 7H26C27.1 7 28 7.9 28 9V18H8V9C8 7.9 8.9 7 10 7Z" />
+          <path d="M7 18H29V22H7V18Z" />
+          <path d="M10 22V30M26 22V30M10 26H26" />
+        </svg>
+      ),
+    },
+    {
+      title: "Hinges\nTesting",
+      href: "/testing/hinges-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="6" y="7" width="9" height="22" rx="1" />
+          <rect x="21" y="7" width="9" height="22" rx="1" />
+          <rect x="15" y="9" width="6" height="18" rx="1" />
+          <path d="M15 15H21M15 21H21" />
+          <circle cx="10.5" cy="12" r="1" fill="currentColor" />
+          <circle cx="10.5" cy="24" r="1" fill="currentColor" />
+          <circle cx="25.5" cy="12" r="1" fill="currentColor" />
+          <circle cx="25.5" cy="24" r="1" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      title: "Cement\nTesting",
+      href: "/testing/cement-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 9L12 6H24L26 9V28C26 29.1 25.1 30 24 30H12C10.9 30 10 29.1 10 28V9Z" />
+          <path d="M10 11H26" />
+          <circle cx="18" cy="20" r="4" />
+          <path d="M16.5 20H19.5" />
+        </svg>
+      ),
+    },
+    {
+      title: "Soil\nTesting",
+      href: "/testing/soil-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 27C8 21 12.5 14 18 14C23.5 14 28 21 31 27H5Z" />
+          <circle cx="15" cy="21" r="0.8" fill="currentColor" />
+          <circle cx="20" cy="19" r="0.8" fill="currentColor" />
+          <circle cx="18" cy="23.5" r="0.8" fill="currentColor" />
+          <circle cx="23" cy="23.5" r="0.8" fill="currentColor" />
+          <circle cx="12" cy="24" r="0.8" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      title: "Aggregates\nTesting",
+      href: "/testing/aggregates-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="12" r="2.6" />
+          <circle cx="14" cy="17.5" r="2.6" />
+          <circle cx="22" cy="17.5" r="2.6" />
+          <circle cx="10" cy="23.5" r="2.6" />
+          <circle cx="18" cy="23.5" r="2.6" />
+          <circle cx="26" cy="23.5" r="2.6" />
+        </svg>
+      ),
+    },
+    {
+      title: "Paver Block\nTesting",
+      href: "/testing/concrete-paver-block-testing",
+      icon: (
+        <svg viewBox="0 0 36 36" fill="none" className="w-8 h-8 text-[#0b3563]" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 15L14 10L29 14L22 19L19 18L16 20L19 21L12 26L5 22L10 18.5L7 17.5V15Z" />
+          <path d="M5 22V26L12 30L19 25V21" />
+          <path d="M22 19V23L29 18V14" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-white">
       {/* ── 1. HERO SECTION (MODERN LABORATORY HERO) ── */}
-      <section className="relative w-full min-h-[520px] lg:min-h-[580px] xl:min-h-[620px] flex items-center overflow-hidden bg-[#142332]">
+      <section className="relative w-full min-h-[calc(100vh-76px)] sm:min-h-[calc(100vh-84px)] flex flex-col justify-start overflow-hidden bg-[#edf4fb]">
         {/* Background Laboratory Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/testing/laboratory-banner.png"
+            src="/testing/hero-banner-image.png"
             alt="Modern Material Testing Laboratory"
             className="w-full h-full object-cover object-right"
           />
-          {/* Solid Slate-Navy Overlay for Mobile (ensures 100% readability & zero clutter) + Desktop Left-to-Right Gradient */}
-          <div className="absolute inset-0 bg-[#142332]/92 sm:bg-[#142332]/88 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#142332] lg:via-[#142332] lg:via-48% lg:to-transparent lg:to-72% pointer-events-none" />
+          {/* Cool Sky-Pearl Overlay matching daylight lab tone & clearing cleanly by 45% */}
+          <div className="absolute inset-0 bg-[#eef5fc]/95 sm:bg-[#eef5fc]/90 lg:bg-transparent lg:bg-[linear-gradient(88deg,#e5eff9_0%,#edf4fb_18%,#f4f8fd_31%,rgba(244,248,253,0.45)_38%,transparent_45%)] pointer-events-none" />
         </div>
 
-        {/* Decorative Ambient Subtle Glow Shapes */}
-        <div className="absolute top-16 left-1/4 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        {/* Hero Content Container - Premium balanced layout */}
-        <div className="relative z-10 w-full px-5 sm:px-8 md:px-12 lg:pl-20 lg:pr-8 xl:pl-24 2xl:pl-28 pt-4 pb-12 sm:pt-7 sm:pb-11 lg:pt-8 lg:pb-12">
-          <div className="max-w-2xl lg:max-w-2xl">
-            {/* Pre-Heading Quality Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-semibold uppercase tracking-wider mb-3 backdrop-blur-md animate-fade-in-up">
-              <span className="w-2 h-2 rounded-full bg-[#fe1f24] animate-pulse" />
-              <span>Material Testing &amp; Quality Laboratory</span>
+        {/* Hero Content Container */}
+        <div className="relative z-10 w-full px-5 sm:px-8 md:px-12 lg:pl-14 lg:pr-8 xl:pl-20 2xl:pl-24 pt-7 pb-5 sm:pt-9 sm:pb-6 lg:pt-11 lg:pb-6">
+          <div className="max-w-lg lg:max-w-[520px]">
+            {/* Pre-Heading Pill Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/45 border border-[#0b3563]/40 text-[#0b3563] text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] mb-3 backdrop-blur-xs shadow-2xs animate-fade-in-up">
+              <span className="w-2 h-2 rounded-full bg-[#cc1414] animate-pulse" />
+              <span>PRECISION &bull; QUALITY &bull; RELIABILITY</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-[24px] xs:text-[27px] sm:text-3xl md:text-4xl lg:text-[45px] font-black text-white tracking-tight leading-[1.18] sm:leading-[1.14] mb-2 animate-fade-in-up">
-              Material Testing for{' '}
-              <span className="block mt-0.5 sm:mt-1">
-                <span className="text-[#fe1f24] font-black">Stronger</span> Quality &amp; Durability
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-black text-[#0b3563] tracking-tight leading-[1.1] mb-3 animate-fade-in-up">
+              Testing Excellence.
+              <span className="block mt-1">
+                <span className="text-[#cc1414]">Trusted</span> Quality.
               </span>
             </h1>
 
-            {/* Red Engineered Accent Underline */}
-            <div className="flex items-center gap-1.5 mt-2 mb-5 sm:mb-6 animate-fade-in-up animation-delay-100">
-              <div className="w-14 h-1.5 bg-gradient-to-r from-[#fe1f24] to-red-500 rounded-full" />
-              <div className="w-3 h-1.5 bg-[#fe1f24]/50 rounded-full" />
-              <div className="w-1.5 h-1.5 bg-[#fe1f24]/30 rounded-full" />
+            {/* Engineered Two-Tone Accent Underline */}
+            <div className="flex items-center gap-2 mt-1.5 mb-4 animate-fade-in-up animation-delay-100">
+              <div className="w-16 h-1 bg-[#cc1414] rounded-full" />
+              <div className="w-7 h-1 bg-[#0b3563] rounded-full" />
             </div>
 
-            {/* Row of 4 Feature Icons (Sleek Frosted Capability Cards) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl mb-5 animate-fade-in-up animation-delay-150">
-              {/* Feature 1 */}
-              <div className="flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300 group shadow-xs">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-2 group-hover:scale-110 group-hover:border-[#fe1f24] group-hover:bg-[#fe1f24]/20 transition-all duration-300 shadow-sm shrink-0">
-                  <Layers className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-white text-[11px] sm:text-xs font-semibold leading-tight">
-                  Wood &amp; Plywood<br className="hidden sm:block" /> Testing
-                </span>
-              </div>
+            {/* Hero Description */}
+            <p className="text-slate-700 text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 font-medium animate-fade-in-up animation-delay-150">
+              Reliable laboratory testing solutions for construction materials, wood, plywood, water, and industrial products. We help businesses ensure quality, safety, durability, and compliance with confidence.
+            </p>
 
-              {/* Feature 2 */}
-              <div className="flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300 group shadow-xs">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-2 group-hover:scale-110 group-hover:border-[#fe1f24] group-hover:bg-[#fe1f24]/20 transition-all duration-300 shadow-sm shrink-0">
-                  <Droplet className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-white text-[11px] sm:text-xs font-semibold leading-tight">
-                  Water &amp; Moisture<br className="hidden sm:block" /> Analysis
-                </span>
-              </div>
-
-              {/* Feature 3 */}
-              <div className="flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300 group shadow-xs">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-2 group-hover:scale-110 group-hover:border-[#fe1f24] group-hover:bg-[#fe1f24]/20 transition-all duration-300 shadow-sm shrink-0">
-                  <Settings className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-white text-[11px] sm:text-xs font-semibold leading-tight">
-                  Mechanical Property<br className="hidden sm:block" /> Testing
-                </span>
-              </div>
-
-              {/* Feature 4 */}
-              <div className="flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300 group shadow-xs">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white mb-2 group-hover:scale-110 group-hover:border-[#fe1f24] group-hover:bg-[#fe1f24]/20 transition-all duration-300 shadow-sm shrink-0">
-                  <Award className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-white text-[11px] sm:text-xs font-semibold leading-tight">
-                  Quality &amp; Compliance<br className="hidden sm:block" /> Support
-                </span>
-              </div>
-            </div>
-
-            {/* 4 Bottom Visual Material Cards (Modern Interactive Glass Cards) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl mb-5 animate-fade-in-up animation-delay-200">
-              {/* Card 1: Timber & Wood */}
+            {/* Primary & Secondary Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-6 animate-fade-in-up animation-delay-200">
               <Link
-                href="/testing/wood-testing"
-                className="group relative rounded-2xl overflow-hidden border border-white/20 bg-slate-900/70 shadow-lg hover:shadow-2xl hover:border-[#fe1f24] hover:-translate-y-1 transition-all duration-300 backdrop-blur-xs flex flex-col justify-between"
+                href="/testing"
+                className="btn-shimmer bg-[#cc1414] hover:bg-[#a80f0f] text-white font-bold text-sm sm:text-[15px] px-6 py-3 rounded-xl flex items-center gap-2.5 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
               >
-                <div className="relative h-20 sm:h-22 w-full overflow-hidden bg-slate-800">
-                  <img
-                    src="/testing/wood-card.png"
-                    alt="Timber & Wood Testing"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                </div>
-                <div className="bg-slate-950/90 border-t border-white/10 text-white text-[11px] sm:text-xs font-bold text-center py-2.5 px-1.5 group-hover:text-red-400 transition-colors leading-tight">
-                  Timber &amp; Wood
-                </div>
+                <span>Explore Our Services</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
 
-              {/* Card 2: Plywood */}
               <Link
-                href="/testing/plywood-testing"
-                className="group relative rounded-2xl overflow-hidden border border-white/20 bg-slate-900/70 shadow-lg hover:shadow-2xl hover:border-[#fe1f24] hover:-translate-y-1 transition-all duration-300 backdrop-blur-xs flex flex-col justify-between"
+                href="/contact-us"
+                className="bg-white/75 hover:bg-white text-[#0b3563] border border-[#0b3563]/45 hover:border-[#0b3563] font-bold text-sm sm:text-[15px] px-6 py-3 rounded-xl shadow-2xs transition-all duration-200"
               >
-                <div className="relative h-20 sm:h-22 w-full overflow-hidden bg-slate-800">
-                  <img
-                    src="/testing/plywood-card.png"
-                    alt="Plywood Testing"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                </div>
-                <div className="bg-slate-950/90 border-t border-white/10 text-white text-[11px] sm:text-xs font-bold text-center py-2.5 px-1.5 group-hover:text-red-400 transition-colors leading-tight">
-                  Plywood
-                </div>
-              </Link>
-
-              {/* Card 3: Cement & Aggregates */}
-              <Link
-                href="/testing/cement-testing"
-                className="group relative rounded-2xl overflow-hidden border border-white/20 bg-slate-900/70 shadow-lg hover:shadow-2xl hover:border-[#fe1f24] hover:-translate-y-1 transition-all duration-300 backdrop-blur-xs flex flex-col justify-between"
-              >
-                <div className="relative h-20 sm:h-22 w-full overflow-hidden bg-slate-800">
-                  <img
-                    src="/testing/cement-card.png"
-                    alt="Cement & Aggregates Testing"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                </div>
-                <div className="bg-slate-950/90 border-t border-white/10 text-white text-[11px] sm:text-xs font-bold text-center py-2.5 px-1.5 group-hover:text-red-400 transition-colors leading-tight">
-                  Cement &amp; Aggregates
-                </div>
-              </Link>
-
-              {/* Card 4: Soil & Paver Blocks */}
-              <Link
-                href="/testing/soil-testing"
-                className="group relative rounded-2xl overflow-hidden border border-white/20 bg-slate-900/70 shadow-lg hover:shadow-2xl hover:border-[#fe1f24] hover:-translate-y-1 transition-all duration-300 backdrop-blur-xs flex flex-col justify-between"
-              >
-                <div className="relative h-20 sm:h-22 w-full overflow-hidden bg-slate-800">
-                  <img
-                    src="/testing/soil-pavor-card.png"
-                    alt="Soil & Paver Blocks Testing"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                </div>
-                <div className="bg-slate-950/90 border-t border-white/10 text-white text-[11px] sm:text-xs font-bold text-center py-2.5 px-1.5 group-hover:text-red-400 transition-colors leading-tight">
-                  Soil &amp; Paver Blocks
-                </div>
+                Contact Our Experts
               </Link>
             </div>
 
-            {/* Company Overview Glass Card (Positioned at Very Bottom of Left Section) */}
-            <div className="p-4 sm:p-4.5 rounded-2xl border border-white/15 border-l-4 border-l-[#fe1f24] bg-gradient-to-r from-slate-900/80 via-slate-900/60 to-slate-900/40 backdrop-blur-md max-w-xl shadow-xl animate-fade-in-up animation-delay-250 mb-2 sm:mb-0">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/30 text-red-500 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                  <ShieldCheck className="w-4.5 h-4.5" />
-                </div>
-                <div className="flex-1">
-                  <h2 className="text-white font-bold text-sm sm:text-[14.5px] mb-1 tracking-wide flex flex-wrap items-center gap-2">
-                    <span>Minu Quality Testing Laboratories</span>
-                    <span className="text-[10px] font-semibold text-red-400 bg-red-500/15 px-2 py-0.5 rounded-full border border-red-500/25">
-                      Pvt. Ltd.
-                    </span>
-                  </h2>
-                  <p className="text-slate-300 text-[11.5px] sm:text-[12px] leading-relaxed font-normal">
-                    Delivering reliable and accurate testing services for wood, plywood, water, furniture, cement, and industrial materials. Helping manufacturers and builders meet quality, safety, and compliance standards with complete confidence.
-                  </p>
+            {/* Bottom 3 Trust Pillars */}
+            <div className="flex flex-wrap items-center gap-y-4 mb-6 animate-fade-in-up animation-delay-250">
+              <div className="flex items-center gap-2.5 pr-6 sm:border-r sm:border-slate-300/80">
+                <ShieldCheck className="w-8 h-8 text-[#cc1414] shrink-0 stroke-[1.75]" />
+                <div className="text-xs sm:text-[13px] font-bold leading-tight">
+                  <span className="block text-slate-900">Reliable</span>
+                  <span className="block text-[#0b3563]">Testing</span>
                 </div>
               </div>
+
+              <div className="flex items-center gap-2.5 px-0 sm:px-6 sm:border-r sm:border-slate-300/80">
+                <Target className="w-8 h-8 text-[#cc1414] shrink-0 stroke-[1.75]" />
+                <div className="text-xs sm:text-[13px] font-bold leading-tight">
+                  <span className="block text-slate-900">Accurate</span>
+                  <span className="block text-[#0b3563]">Results</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 pl-0 sm:pl-6">
+                <Award className="w-8 h-8 text-[#cc1414] shrink-0 stroke-[1.75]" />
+                <div className="text-xs sm:text-[13px] font-bold leading-tight">
+                  <span className="block text-slate-900">Industry</span>
+                  <span className="block text-[#0b3563]">Standards</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Compact 3x3 Testing Services Grid (aligned inside left column so right lab image stays unobstructed) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 animate-fade-in-up animation-delay-300">
+              {heroServiceCards.map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="group bg-white/95 hover:bg-white rounded-xl border border-slate-200/90 hover:border-[#0b3563]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 px-2.5 py-2 flex items-center gap-2"
+                >
+                  <div className="[&>svg]:w-5 [&>svg]:h-5 shrink-0 group-hover:scale-110 transition-transform duration-200">
+                    {card.icon}
+                  </div>
+                  <span className="text-[11px] sm:text-[11.5px] font-bold text-[#0b3563] leading-tight group-hover:text-[#cc1414] transition-colors truncate">
+                    {card.title.replace("\n", " ")}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Left Decorative Brand Swoosh (matching Image 2) */}
-        <div className="absolute bottom-0 left-0 w-48 sm:w-64 md:w-80 h-8 sm:h-10 pointer-events-none z-0 overflow-hidden">
-          <svg viewBox="0 0 320 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-            <path d="M0 40H300C220 40 180 18 130 10C85 2 40 15 0 24V40Z" fill="#ffffff" />
-            <path d="M0 40H270C205 40 170 22 122 13C80 5 36 17 0 26V40Z" fill="#ef4444" />
-            <path d="M0 40H240C190 40 158 24 114 16C74 8 32 20 0 29V40Z" fill="#ffffff" />
+        {/* Bottom Left Decorative Brand Swoosh */}
+        <div className="absolute bottom-0 left-0 w-48 sm:w-64 md:w-72 h-10 sm:h-11 pointer-events-none z-0 overflow-hidden">
+          <svg viewBox="0 0 320 72" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" preserveAspectRatio="none">
+            <path d="M124 41C170 49 212 60 246 72H176L124 41Z" fill="#cf1111" />
+            <path d="M0 6C65 21 136 44 190 72H0V6Z" fill="#a5d8f3" />
+            <path d="M0 15C58 32 108 51 148 72H0V15Z" fill="#043b6e" />
           </svg>
         </div>
       </section>
 
-      {/* ── 2. TRUST STATS BAR (COMMENTED OUT) ──
-      <section className="bg-[#081e35] border-y border-white/10 text-white reveal-on-scroll">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 divide-x-0 sm:divide-x divide-white/10">
-            <div className="py-6 sm:py-7 px-4 text-center">
-              <span className="block text-2xl sm:text-3xl lg:text-[32px] font-bold text-red-500 mb-1 tracking-tight">
-                9 Core
-              </span>
-              <span className="block text-xs sm:text-[12.5px] font-medium text-gray-300 uppercase tracking-wider">
-                Testing Disciplines
-              </span>
-            </div>
-            <div className="py-6 sm:py-7 px-4 text-center">
-              <span className="block text-2xl sm:text-3xl lg:text-[32px] font-bold text-red-500 mb-1 tracking-tight">
-                Calibrated
-              </span>
-              <span className="block text-xs sm:text-[12.5px] font-medium text-gray-300 uppercase tracking-wider">
-                Automated Test Rigs
-              </span>
-            </div>
-            <div className="py-6 sm:py-7 px-4 text-center">
-              <span className="block text-2xl sm:text-3xl lg:text-[32px] font-bold text-red-500 mb-1 tracking-tight">
-                Quality
-              </span>
-              <span className="block text-xs sm:text-[12.5px] font-medium text-gray-300 uppercase tracking-wider">
-                Controlled Testing
-              </span>
-            </div>
-            <div className="py-6 sm:py-7 px-4 text-center">
-              <span className="block text-2xl sm:text-3xl lg:text-[32px] font-bold text-red-500 mb-1 tracking-tight">
-                100%
-              </span>
-              <span className="block text-xs sm:text-[12.5px] font-medium text-gray-300 uppercase tracking-wider">
-                Verified Lab Reports
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-      */}
+      {/* ── ABOUT US SECTION ── */}
+      <section id="about" className="relative overflow-hidden py-12 sm:py-16 bg-gradient-to-b from-[#eff6fd] via-[#e8f2fc] to-[#f3f8fd] border-b border-slate-200/80 reveal-on-scroll">
+        {/* Subtle Background Organic Accents */}
+        <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-sky-200/40 blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-200/40 blur-2xl pointer-events-none" />
 
-      {/* ── 3. ABOUT US SECTION ── */}
-      <section id="about" className="py-8 sm:py-12 bg-gradient-to-b from-[#f2f7fb] via-[#e9f2f8] to-[#f0f6fb] border-b border-slate-200/80 reveal-on-scroll">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
-                <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
-                <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
+            {/* Section Header */}
+            <div className="text-center mb-10 sm:mb-12">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50/95 border border-red-200/70 mb-3.5 shadow-2xs">
+                <Beaker className="w-3.5 h-3.5 text-[#0b3563]" />
+                <span className="text-[11px] font-extrabold text-[#cc1414] tracking-[0.14em] uppercase">
                   Quality Evaluation Laboratory
                 </span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                About Minu Quality Testing Laboratories
+
+              <h2 className="text-3xl sm:text-4xl font-black text-[#0b1f38] tracking-tight mb-3">
+                About <span className="text-[#cc1414]">Minu Quality Testing</span> Laboratories
               </h2>
-              <div className="w-16 h-1 bg-red-500 mx-auto mb-4 rounded-full" />
-              <p className="text-base sm:text-lg text-gray-600 max-w-6xl mx-auto leading-relaxed">
-                <b>Minu Quality Testing Laboratories Private Limited</b> is an independent commercial testing
+
+              <div className="flex items-center justify-center gap-1.5 mb-5">
+                <div className="w-5 h-1 bg-slate-300 rounded-full" />
+                <div className="w-10 h-1 bg-[#cc1414] rounded-full" />
+                <div className="w-5 h-1 bg-slate-300 rounded-full" />
+              </div>
+
+              <p className="text-sm sm:text-base text-slate-600 max-w-4xl mx-auto leading-relaxed">
+                <strong className="text-[#0b1f38] font-bold">Minu Quality Testing Laboratories Private Limited</strong> is an independent commercial testing
                 laboratory in Noida, Uttar Pradesh, India, providing professional testing and evaluation services for{" "}
-                <b>wooden products, plywood, furniture, water, soil, cement, aggregates, and construction materials</b>.
+                <strong className="text-[#0b1f38] font-bold">wooden products, plywood, furniture, water, soil, cement, aggregates, and construction materials</strong>.
                 We assist manufacturers, builders, and contractors in verifying strength, durability, moisture stability, and chemical composition according to recognized technical benchmarks.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-10 items-center">
-              {/* Mission */}
-              <div className="bg-gradient-to-br from-white via-white to-red-50/60 p-8 rounded-2xl border border-red-200/80 shadow-sm reveal-from-left">
-                <Factory className="w-12 h-12 text-red-500 mb-4" />
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  Our Mission &amp; Purpose
-                </h3>
-                <p className="text-gray-700 leading-relaxed mb-4 text-sm sm:text-base">
-                  Our mission is to deliver accurate, dependable, and practical testing solutions that empower manufacturers and project engineers to achieve compliance, product durability, and structural reliability.
-                </p>
-                <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                  We maintain rigorous testing protocols and modern calibrated equipment across civil materials, structural timber, engineered panels, and hardware systems.
-                </p>
+            {/* 2-Column Content Grid */}
+            <div className="grid md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              {/* Left Featured Mission Card (Photo + Mission Body) */}
+              <div className="md:col-span-6 relative bg-white rounded-2xl border border-slate-200/80 shadow-md overflow-hidden flex flex-col reveal-from-left">
+                {/* Top Lab Image */}
+                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-100 shrink-0">
+                  <img
+                    src="/bg.jpg"
+                    alt="MQTL Material Testing Facility"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  {/* Curved White + Crimson Accent Wave Transition */}
+                  <svg
+                    viewBox="0 0 600 56"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="absolute bottom-0 inset-x-0 w-full h-11 pointer-events-none"
+                    preserveAspectRatio="none"
+                  >
+                    <path d="M0 44C140 12 360 12 600 44V56H0V44Z" fill="#cc1414" />
+                    <path d="M0 50C150 18 370 18 600 46V56H0V50Z" fill="#ffffff" />
+                  </svg>
+                </div>
+
+                {/* Card Body */}
+                <div className="relative p-6 sm:p-7 pt-4 flex-1 flex flex-col justify-center">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#cc1414] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <Target className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl sm:text-[22px] font-extrabold text-[#0b1f38] tracking-tight">
+                        Our Mission &amp; Purpose
+                      </h3>
+                      <div className="w-12 h-1 bg-[#cc1414] rounded-full mt-1.5 mb-3" />
+                      <p className="text-slate-600 leading-relaxed text-sm sm:text-[14.5px]">
+                        Our mission is to deliver accurate, dependable, and practical testing solutions that empower manufacturers and project engineers to achieve compliance, product durability, and structural reliability.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Subtle Bottom-Right Crimson Accent */}
+                  <svg
+                    viewBox="0 0 80 56"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="absolute bottom-0 right-0 w-16 h-12 pointer-events-none"
+                    preserveAspectRatio="none"
+                  >
+                    <path d="M80 0C62 32 34 48 0 56H80V0Z" fill="#cc1414" />
+                  </svg>
+                </div>
               </div>
 
-              {/* Values */}
-              <div className="space-y-4 reveal-from-right">
-                <div className="flex gap-4 items-start p-5 bg-white rounded-xl hover:shadow-md transition border border-slate-200/80 shadow-2xs">
-                  <Target className="w-9 h-9 text-red-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-base font-bold text-gray-900 mb-1">
+              {/* Right Value Pillars Stack */}
+              <div className="md:col-span-6 flex flex-col justify-between gap-4 reveal-from-right">
+                <div className="relative overflow-hidden flex-1 flex gap-4 sm:gap-5 items-center p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-300/70 transition-all duration-200">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0b406b] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Microscope className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div className="pr-4">
+                    <h4 className="text-base sm:text-[17px] font-bold text-[#0b1f38] mb-1">
                       Practical &amp; Accurate Testing
                     </h4>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
                       Methods designed for real manufacturing conditions, ensuring dependable, repeatable, and actionable results.
                     </p>
                   </div>
+                  <div className="absolute bottom-0 right-0 w-10 h-10 bg-sky-100/90 rounded-tl-3xl pointer-events-none" />
                 </div>
 
-                <div className="flex gap-4 items-start p-5 bg-white rounded-xl hover:shadow-md transition border border-slate-200/80 shadow-2xs">
-                  <Shield className="w-9 h-9 text-red-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-base font-bold text-gray-900 mb-1">
+                <div className="relative overflow-hidden flex-1 flex gap-4 sm:gap-5 items-center p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-300/70 transition-all duration-200">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0b406b] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div className="pr-4">
+                    <h4 className="text-base sm:text-[17px] font-bold text-[#0b1f38] mb-1">
                       Quality &amp; Standards Compliance
                     </h4>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
                       All testing procedures strictly follow recognized quality systems, standard operating protocols, and verified calibration schedules.
                     </p>
                   </div>
+                  <div className="absolute bottom-0 right-0 w-10 h-10 bg-sky-100/90 rounded-tl-3xl pointer-events-none" />
                 </div>
 
-                <div className="flex gap-4 items-start p-5 bg-white rounded-xl hover:shadow-md transition border border-slate-200/80 shadow-2xs">
-                  <Globe className="w-9 h-9 text-red-500 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-base font-bold text-gray-900 mb-1">
+                <div className="relative overflow-hidden flex-1 flex gap-4 sm:gap-5 items-center p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-300/70 transition-all duration-200">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0b406b] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Layers className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div className="pr-4">
+                    <h4 className="text-base sm:text-[17px] font-bold text-[#0b1f38] mb-1">
                       Industry-Standard Alignment
                     </h4>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
                       Supporting compliance across established national, regional, and internationally accepted testing standards.
                     </p>
                   </div>
+                  <div className="absolute bottom-0 right-0 w-10 h-10 bg-sky-100/90 rounded-tl-3xl pointer-events-none" />
                 </div>
               </div>
+            </div>
+
+            {/* Bottom Subtle Scientific Divider */}
+            <div className="mt-10 sm:mt-12 flex items-center justify-center gap-4 sm:gap-6">
+              <div className="flex-1 max-w-xs h-px bg-slate-300/70" />
+              <div className="flex items-center gap-3.5 text-[#7cb2df]">
+                <Beaker className="w-5 h-5" strokeWidth={1.6} />
+                <Microscope className="w-5 h-5" strokeWidth={1.6} />
+                <ClipboardCheck className="w-5 h-5" strokeWidth={1.6} />
+                <Shield className="w-5 h-5" strokeWidth={1.6} />
+              </div>
+              <div className="flex-1 max-w-xs h-px bg-slate-300/70" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 4. ALL 9 TESTING DISCIPLINES SECTION ── */}
-      <section id="services" className="py-8 sm:py-12 bg-gradient-to-b from-[#eaf2f8] via-[#e2edf6] to-[#e8f1f8] border-b border-slate-300/80">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-8 sm:mb-10 reveal-on-scroll">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-3 shadow-2xs">
-              <Layers className="w-3.5 h-3.5 text-red-600" />
-              <span className="text-[11px] font-bold text-red-700 tracking-wider uppercase">
+      <section id="services" className="relative overflow-hidden py-12 sm:py-16 bg-gradient-to-b from-[#edf4fb] via-[#e4eef8] to-[#eff6fc] border-b border-slate-200/80">
+        {/* Subtle Bottom Decorative Corner Accents */}
+        <svg
+          viewBox="0 0 280 56"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute bottom-0 left-0 w-56 sm:w-72 h-10 sm:h-12 pointer-events-none"
+          preserveAspectRatio="none"
+        >
+          <path d="M0 4C90 12 180 28 280 56H0V4Z" fill="#07315e" />
+        </svg>
+        <svg
+          viewBox="0 0 180 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute bottom-0 right-0 w-32 sm:w-44 h-12 sm:h-14 pointer-events-none"
+          preserveAspectRatio="none"
+        >
+          <path d="M180 0C120 14 60 36 0 64H180V0Z" fill="#cc1414" />
+        </svg>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pb-4">
+          <div className="text-center mb-10 sm:mb-12 reveal-on-scroll">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50/95 border border-red-200/70 mb-3.5 shadow-2xs">
+              <Layers className="w-3.5 h-3.5 text-[#0b3563]" />
+              <span className="text-[11px] font-extrabold text-[#cc1414] tracking-[0.14em] uppercase">
                 Laboratory Scopes
               </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Certified Materials Testing Disciplines
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0b1f38] tracking-tight mb-3">
+              Certified Materials <span className="text-[#cc1414]">Testing Disciplines</span>
             </h2>
-            <div className="w-20 h-1 bg-red-500 mx-auto mb-4 rounded-full" />
-            <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
+            <div className="flex items-center justify-center gap-1.5 mb-5">
+              <div className="w-5 h-1 bg-slate-300 rounded-full" />
+              <div className="w-10 h-1 bg-[#cc1414] rounded-full" />
+              <div className="w-5 h-1 bg-slate-300 rounded-full" />
+            </div>
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
               Professional physical, mechanical, and chemical evaluations performed under controlled laboratory conditions for construction and industrial materials.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {testingDisciplines.map((service, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {testingDisciplines.map((service) => {
               const Icon = service.icon;
 
               return (
-                <div
-                  key={idx}
-                  className="card-interactive group bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl hover:border-red-400 transition-all duration-300 flex flex-col justify-between"
+                <Link
+                  key={service.link}
+                  href={service.link}
+                  className="group bg-white/95 hover:bg-white rounded-2xl border border-slate-200/85 hover:border-[#cc1414]/40 p-3 sm:p-3.5 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-3.5 sm:gap-4"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-red-600 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300 shadow-2xs">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                        {service.tag}
-                      </span>
+                  {/* Left Thumbnail Image + Red Accent Bar */}
+                  <div className="shrink-0 flex flex-col">
+                    <div className="relative w-24 h-20 sm:w-28 sm:h-24 rounded-xl overflow-hidden bg-slate-100">
+                      <img
+                        src={service.image}
+                        alt={service.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <span className="mt-1.5 block h-[2.5px] w-12 bg-[#cc1414] rounded-full group-hover:w-20 transition-all duration-300" />
+                  </div>
+
+                  {/* Middle Text Content */}
+                  <div className="flex-1 min-w-0 py-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-100/80 text-[#cc1414] flex items-center justify-center mb-1.5 group-hover:bg-[#cc1414] group-hover:text-white transition-colors duration-200">
+                      <Icon className="w-4 h-4" strokeWidth={1.9} />
                     </div>
 
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-[#0b1f38] leading-snug mb-1 group-hover:text-[#cc1414] transition-colors truncate">
                       {service.name}
                     </h3>
 
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4">
+                    <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">
                       {service.description}
                     </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-5">
-                      {service.highlights.map((item, hIdx) => (
-                        <span
-                          key={hIdx}
-                          className="text-[10.5px] font-medium bg-red-50/70 text-red-700 border border-red-100 px-2 py-0.5 rounded-md"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
-                  <Link
-                    href={service.link}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 group-hover:translate-x-1 transition-all pt-3 border-t border-gray-100"
-                  >
-                    View Testing Scope &amp; Parameters
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
+                  {/* Right Arrow Circle */}
+                  <div className="shrink-0 w-7 h-7 rounded-full bg-slate-100 group-hover:bg-[#0b3563] text-slate-600 group-hover:text-white flex items-center justify-center transition-all duration-200">
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </Link>
               );
             })}
           </div>
@@ -1455,11 +1525,10 @@ const HomePage = ({ latestBlogs = [] }) => {
                   type="submit"
                   disabled={status === "loading"}
                   className={`btn-shimmer w-full py-3.5 text-white text-sm font-bold cursor-pointer rounded-xl transition flex items-center justify-center gap-2 shadow-md
-                ${
-                  status === "loading"
-                    ? "bg-red-400 cursor-not-allowed"
-                    : "bg-red-600 hover:bg-red-700 hover:shadow-lg active:scale-[0.99]"
-                }`}
+                ${status === "loading"
+                      ? "bg-red-400 cursor-not-allowed"
+                      : "bg-red-600 hover:bg-red-700 hover:shadow-lg active:scale-[0.99]"
+                    }`}
                 >
                   {status === "loading" && (
                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

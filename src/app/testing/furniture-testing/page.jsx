@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -30,12 +31,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Furniture Testing Services & Quality Evaluation Laboratory | MQTL",
+  title: "Furniture Testing Services & Quality Evaluation | MQTL",
   description:
-    "Professional furniture testing laboratory in Noida, Delhi NCR. Quality-controlled testing for static load, stability, cyclic durability, impact, surface finish, joint strength, and safety compliance.",
+    "Professional furniture testing services in Noida, Delhi NCR. Quality-controlled testing for static load, stability, cyclic durability, impact, surface finish, joint strength, and safety compliance.",
   keywords: [
     "Furniture Testing Services",
-    "Furniture Testing Laboratory",
+    "Furniture Testing Center",
     "Furniture Load Test",
     "Furniture Durability Testing",
     "Office Chair Testing Lab Noida",
@@ -62,17 +63,17 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Furniture Testing Services & Quality Evaluation Laboratory - MQTL",
+    title: "Furniture Testing Services & Quality Evaluation - MQTL",
     description:
-      "Professional furniture testing laboratory providing load capacity, durability, stability, and safety testing for residential and commercial furniture.",
+      "Professional furniture testing services providing load capacity, durability, stability, and safety testing for residential and commercial furniture.",
     url: "https://mqtlab.com/testing/furniture-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
       {
-        url: "/testing/furniture-testing.jpg",
+        url: "/Furniture Testing.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Furniture Testing Laboratory Noida",
+        alt: "MQTL Furniture Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -80,10 +81,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Furniture Testing Services & Quality Evaluation Laboratory - MQTL",
+    title: "Furniture Testing Services & Quality Evaluation - MQTL",
     description:
-      "Professional furniture testing laboratory offering mechanical load, stability, cyclic fatigue, and durability testing.",
-    images: ["/testing/furniture-testing.jpg"],
+      "Professional furniture testing services offering mechanical load, stability, cyclic fatigue, and durability testing.",
+    images: ["/Furniture Testing.jpg"],
   },
 };
 
@@ -172,7 +173,7 @@ const processSteps = [
     step: "01",
     title: "Sample Acclimatization",
     description:
-      "Conditioning furniture specimens in controlled laboratory humidity (65% RH) and temperature (27°C) for stable baseline testing.",
+      "Conditioning furniture specimens in controlled humidity (65% RH) and temperature (27°C) for stable baseline testing.",
     badgeColor: "bg-red-600",
     icon: Clock,
   },
@@ -202,9 +203,9 @@ const processSteps = [
   },
   {
     step: "05",
-    title: "Laboratory Report Delivery",
+    title: "Test Report Delivery",
     description:
-      "Releasing QR-verified laboratory test reports with exact mechanical values, failure limits, and pass/fail compliance ratings.",
+      "Releasing QR-verified test reports with exact mechanical values, failure limits, and pass/fail compliance ratings.",
     badgeColor: "bg-amber-600",
     icon: FileCheck,
   },
@@ -318,15 +319,15 @@ const industriesServed = [
 const faqs = [
   {
     q: "Why is professional furniture testing important for manufacturers?",
-    a: "Furniture testing verifies that products can withstand real-world human loads, accidental drops, and prolonged cyclic usage without catastrophic structural failure. Laboratory test reports safeguard manufacturers against liability claims, reduce warranty return rates, and are mandatory for institutional, corporate, and government tender procurements.",
+    a: "Furniture testing verifies that products can withstand real-world human loads, accidental drops, and prolonged cyclic usage without catastrophic structural failure. Verified test reports safeguard manufacturers against liability claims, reduce warranty return rates, and are mandatory for institutional, corporate, and government tender procurements.",
   },
   {
     q: "What is the difference between static load testing and cyclic durability testing?",
     a: "Static load testing applies a heavy, single downward or lateral proof load (e.g., 1,600N–2,000N) for a short duration to verify the ultimate strength of seats, table surfaces, or shelves. Cyclic durability testing repeatedly applies moderate working forces over 50,000 to 100,000 automated cycles to evaluate long-term mechanical wear, joint fatigue, spring relaxation, and screw loosening over years of simulated daily use.",
   },
   {
-    q: "What types of furniture products can be tested at MQTL laboratory?",
-    a: "Our laboratory tests an extensive variety of furniture including office task chairs, executive recliners, modular workstations, meeting tables, residential sofas, dining sets, educational school benches, modular wardrobes, storage credenzas, kitchen cabinetry, and metal bunk beds.",
+    q: "What types of furniture products can be tested at MQTL?",
+    a: "MQTL tests an extensive variety of furniture including office task chairs, executive recliners, modular workstations, meeting tables, residential sofas, dining sets, educational school benches, modular wardrobes, storage credenzas, kitchen cabinetry, and metal bunk beds.",
   },
   {
     q: "How does the furniture stability and tipping test work?",
@@ -334,7 +335,7 @@ const faqs = [
   },
   {
     q: "How are furniture test reports documented and delivered?",
-    a: "Following completion of load and durability cycles, comprehensive laboratory test reports complete with high-resolution test photos, measured deflection values, and QR codes for online verification are promptly delivered.",
+    a: "Following completion of load and durability cycles, comprehensive test reports complete with high-resolution test photos, measured deflection values, and QR codes for online verification are promptly delivered.",
   },
   {
     q: "Do you test surface finishes and coatings on wooden and metal furniture?",
@@ -375,7 +376,7 @@ export default function FurnitureTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Professional furniture testing laboratory providing load capacity, durability, stability, and safety testing for residential and commercial furniture.",
+          "Professional furniture testing services providing load capacity, durability, stability, and safety testing for residential and commercial furniture.",
       },
       {
         "@type": "BreadcrumbList",
@@ -441,11 +442,11 @@ export default function FurnitureTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Furniture Testing Services &amp; Quality Evaluation Laboratory
+                Furniture Testing Services &amp; Quality Evaluation
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Comprehensive laboratory testing to evaluate static load capacity, cyclic durability,
+                Comprehensive testing services to evaluate static load capacity, cyclic durability,
                 stability, impact resistance, joint strength, and safety compliance for residential,
                 commercial, and institutional furniture.
               </p>
@@ -489,20 +490,26 @@ export default function FurnitureTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Static Load", "Cyclic Fatigue", "Stability & Tip", "Drop Impact", "Joint Strength"]}
+                summary="Helping office, school, and commercial furniture manufacturers validate structural safety and durability."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[420px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/furniture-testing-services.png"
-                alt="Furniture testing laboratory machinery and mechanical load testing"
+                alt="Furniture testing machinery and mechanical load testing"
                 fill
                 priority
                 className="object-cover object-center transition-transform duration-700 hover:scale-[1.01]"
@@ -518,11 +525,11 @@ export default function FurnitureTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Furniture Testing Services &amp; Quality Evaluation Laboratory
+                  Furniture Testing Services &amp; Quality Evaluation
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate static load capacity, cyclic durability,
+                  Professional testing services to evaluate static load capacity, cyclic durability,
                   stability, impact resistance, joint strength, and safety compliance for residential,
                   commercial, and institutional furniture.
                 </p>
@@ -559,10 +566,16 @@ export default function FurnitureTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Static Load", "Cyclic Fatigue", "Stability & Tip", "Drop Impact", "Joint Strength"]}
+                  summary="Using pneumatic actuators and calibrated rigs to verify ergonomics, safety, and durability for buyers and exporters."
+                />
               </div>
             </div>
           </div>
@@ -608,7 +621,7 @@ export default function FurnitureTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -623,11 +636,11 @@ export default function FurnitureTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Furniture Mechanical &amp; Durability Testing Laboratory
+                  Professional Furniture Mechanical &amp; Durability Testing
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides comprehensive furniture testing services to evaluate
+                  MQTL provides comprehensive furniture testing services to evaluate
                   the structural integrity, load-bearing capacity, fatigue durability, and ergonomic safety
                   of commercial, residential, and institutional furniture.
                 </p>
@@ -882,7 +895,7 @@ export default function FurnitureTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-2xl mx-auto mt-2">
-                Standard mechanical test thresholds and failure criteria applied during laboratory performance audits.
+                Standard mechanical test thresholds and failure criteria applied during quality performance audits.
               </p>
             </div>
 
@@ -924,7 +937,7 @@ export default function FurnitureTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/15 border border-red-500/30 px-3.5 py-1 rounded-full">
-                Laboratory Advantage
+                MQTL Advantage
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
                 Why Industry Leaders Choose MQTL
@@ -961,7 +974,7 @@ export default function FurnitureTestingPage() {
                   Standard Testing Protocols
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of laboratory test reports.
+                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of verified test reports.
                 </p>
               </div>
 
@@ -1022,7 +1035,7 @@ export default function FurnitureTestingPage() {
                   Need Reliable Furniture Testing Services?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Submit your furniture specimens to our testing laboratory in Greater Noida for verified mechanical load, cyclic durability, and quality laboratory test reports.
+                  Submit your furniture specimens to our testing facility in Greater Noida for verified mechanical load, cyclic durability, and quality test reports.
                 </p>
               </div>
 

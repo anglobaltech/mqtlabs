@@ -54,13 +54,13 @@ const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+      <header className="relative z-50 bg-white border-b border-gray-100 shadow-sm">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-[72px] sm:h-[78px] md:h-[82px]">
+          <div className="flex items-center justify-between h-[76px] sm:h-[84px]">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-1 sm:gap-1 shrink-0 group" onClick={closeDrawer}>
-              <div className="relative w-12 h-12 sm:w-[54px] sm:h-[54px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <Link href="/" className="flex items-center gap-1.5 sm:gap-1.5 shrink-0 group" onClick={closeDrawer}>
+              <div className="relative w-12 h-12 sm:w-[58px] sm:h-[58px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
                 <Image
                   src="/logo.png"
                   alt="MQTL Laboratory"
@@ -81,18 +81,18 @@ const Header = () => {
               </div>
             </Link>
 
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center gap-1">
-              <Link href="/" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
+            {/* Desktop Nav & CTA */}
+            <div className="hidden md:flex items-center gap-1 lg:gap-2">
+              <Link href="/" className="px-3.5 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
                 Home
               </Link>
-              <Link href="/about" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
+              <Link href="/about" className="px-3.5 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
                 About Us
               </Link>
 
               {/* Services Dropdown */}
               <div className="relative" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
-                <button className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-[14.5px] font-semibold transition-all ${servicesDropdownOpen ? "text-[#05526e] bg-[#05526e]/8" : "text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5"}`}>
+                <button className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[14.5px] font-semibold transition-all ${servicesDropdownOpen ? "text-[#05526e] bg-[#05526e]/8" : "text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5"}`}>
                   Our Services
                   <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${servicesDropdownOpen ? "rotate-180 text-[#05526e]" : "text-slate-500"}`} />
                 </button>
@@ -169,24 +169,15 @@ const Header = () => {
                 )}
               </div>
 
-              <Link href="/blog" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
+              <Link href="/blog" className="px-3.5 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
                 Blog
               </Link>
 
-              <Link href="/contact-us" className="px-4 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
+              <Link href="/contact-us" className="px-3.5 py-2 rounded-lg text-[14.5px] font-semibold text-slate-800 hover:text-[#05526e] hover:bg-[#05526e]/5 transition-all">
                 Contact Us
               </Link>
-            </div>
 
-            {/* Desktop Right */}
-            <div className="hidden md:flex items-center gap-3 shrink-0">
-              <a href="tel:+919971234474" className="flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-[#05526e] transition group">
-                <div className="w-8 h-8 rounded-full border border-[#05526e]/20 bg-[#05526e]/5 text-[#05526e] flex items-center justify-center group-hover:bg-[#05526e] group-hover:text-white transition-all duration-200">
-                  <Phone className="w-3.5 h-3.5" />
-                </div>
-                <span className="hidden xl:inline">+91 99712 34474</span>
-              </a>
-              <Link href="/contact-us" className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all">
+              <Link href="/contact-us" className="ml-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all">
                 Request a Test
               </Link>
             </div>

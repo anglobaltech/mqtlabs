@@ -13,8 +13,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title:
-    "Privacy Policy | Minu Quality Testing Laboratories Private Limited",
+  title: "Privacy Policy",
   description:
     "Transparent privacy policy describing how Minu Quality Testing Laboratories Private Limited collects, safeguards, and handles client contact details and testing records.",
   alternates: {

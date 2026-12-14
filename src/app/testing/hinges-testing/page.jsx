@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -34,12 +35,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Hinges & Hardware Testing Services & Laboratory | MQTL",
+  title: "Hinges & Hardware Testing Services | MQTL",
   description:
-    "Professional hinges testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for cyclic endurance, static proof load, play clearance, dimensions & salt spray corrosion.",
+    "Professional hinges testing services by MQTL in Noida, Delhi NCR. Accurate testing for cyclic endurance, static proof load, play clearance, dimensions & salt spray corrosion.",
   keywords: [
     "Hinges Testing Services",
-    "Hardware Testing Laboratory",
+    "Hardware Testing Center",
     "Hinges Testing Lab Noida",
     "Door Hinges Quality Testing Delhi NCR",
     "Hinges Cyclic Endurance Test",
@@ -68,7 +69,7 @@ export const metadata = {
   openGraph: {
     title: "Hinges & Hardware Testing Services & Quality Lab - MQTL",
     description:
-      "Professional hinges and architectural hardware testing laboratory providing cycle fatigue, load capacity, play tolerance, and corrosion testing in Delhi NCR.",
+      "Professional hinges and architectural hardware testing services providing cycle fatigue, load capacity, play tolerance, and corrosion testing in Delhi NCR.",
     url: "https://mqtlab.com/testing/hinges-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -76,7 +77,7 @@ export const metadata = {
         url: "/Hinges Testing.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Hinges Testing Laboratory Noida",
+        alt: "MQTL Hinges Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -86,7 +87,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Hinges & Hardware Testing Services & Quality Lab - MQTL",
     description:
-      "Professional hinges and architectural hardware testing laboratory providing comprehensive mechanical, physical, and durability testing.",
+      "Professional hinges and architectural hardware testing services providing comprehensive mechanical, physical, and durability testing.",
     images: ["/Hinges Testing.jpg"],
   },
 };
@@ -203,7 +204,7 @@ const processSteps = [
   {
     step: "5",
     title: "Verified Report",
-    description: "Detailed laboratory test report issued with standard reference thresholds.",
+    description: "Detailed test report issued with standard reference thresholds.",
     icon: FileCheck,
     badgeColor: "bg-slate-800",
   },
@@ -224,7 +225,7 @@ const sampleGuidelines = [
   },
   {
     title: "Intake & Traceability",
-    description: "Deliver directly to our laboratory at Plot No. 79, Sector 155, Noida (201310), labeled with brand, grade, finish type, and test requirements.",
+    description: "Deliver directly to our testing facility at Plot No. 79, Sector 155, Noida (201310), labeled with brand, grade, finish type, and test requirements.",
   },
 ];
 
@@ -253,8 +254,8 @@ const whyChooseFeatures = [
 
 const faqs = [
   {
-    q: "What types of hinges can be tested at MQTL's laboratory?",
-    a: "Our laboratory tests an extensive variety of architectural, industrial, and modular furniture hinges. This includes mild steel butt hinges, stainless steel architectural hinges, non-projecting and parliament hinges, continuous piano hinges, auto-closing concealed kitchen cabinet cup hinges, pivot hinges, and heavy-duty industrial gate hinges.",
+    q: "What types of hinges can be tested at MQTL?",
+    a: "MQTL tests an extensive variety of architectural, industrial, and modular furniture hinges. This includes mild steel butt hinges, stainless steel architectural hinges, non-projecting and parliament hinges, continuous piano hinges, auto-closing concealed kitchen cabinet cup hinges, pivot hinges, and heavy-duty industrial gate hinges.",
   },
   {
     q: "How many sample pieces are required for comprehensive hinges testing?",
@@ -270,11 +271,11 @@ const faqs = [
   },
   {
     q: "How are hinges test results certified and reported?",
-    a: "Test results—including dimensional verification, operational knuckle play, cyclic durability observations, and corrosion resistance findings—are documented in official verified laboratory test certificates.",
+    a: "Test results—including dimensional verification, operational knuckle play, cyclic durability observations, and corrosion resistance findings—are documented in official verified test certificates.",
   },
   {
     q: "Are MQTL test reports compliant with recognized hardware testing standards?",
-    a: "Yes. Testing methodologies strictly reference applicable published national and international testing standards. Every verified laboratory test report clearly specifies the referenced testing method, observed measurements, and applicable standard benchmark limits.",
+    a: "Yes. Testing methodologies strictly reference applicable published national and international testing standards. Every verified test report clearly specifies the referenced testing method, observed measurements, and applicable standard benchmark limits.",
   },
 ];
 
@@ -344,11 +345,11 @@ export default function HingesTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Hinges Testing Services &amp; Laboratory
+                Hinges Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate cyclic endurance, static proof load capacity,
+                Professional testing services to evaluate cyclic endurance, static proof load capacity,
                 knuckle play clearance, dimensional accuracy, and salt spray corrosion resistance of door, window,
                 and furniture hinges.
               </p>
@@ -392,16 +393,22 @@ export default function HingesTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Cyclic Endurance", "Static Proof Load", "Knuckle Play", "Salt Spray Fog", "Metrology"]}
+                summary="Supporting hardware manufacturers, builders, and institutional buyers with QR-verified digital reports."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/hinges-testing.png"
@@ -421,11 +428,11 @@ export default function HingesTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Hinges Testing Services &amp; Laboratory
+                  Hinges Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate cyclic endurance, static proof load capacity,
+                  Professional testing services to evaluate cyclic endurance, static proof load capacity,
                   knuckle play clearance, dimensional accuracy, and salt spray corrosion resistance of door, window,
                   and furniture hinges.
                 </p>
@@ -462,10 +469,16 @@ export default function HingesTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Cyclic Endurance", "Static Proof Load", "Knuckle Play", "Salt Spray Fog", "Dimensional Metrology"]}
+                  summary="Supporting architectural hardware manufacturers, builders, and procurement teams with QR-verified digital reports."
+                />
               </div>
             </div>
           </div>
@@ -514,7 +527,7 @@ export default function HingesTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -529,11 +542,11 @@ export default function HingesTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Hinges &amp; Hardware Testing Laboratory
+                  Professional Hinges &amp; Hardware Testing
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable hinges testing services to evaluate the mechanical
+                  MQTL provides reliable hinges testing services to evaluate the mechanical
                   strength, dimensional accuracy, fatigue durability, and corrosion resistance of hinges
                   used in residential doors, commercial building exits, and modular furniture.
                 </p>
@@ -602,7 +615,7 @@ export default function HingesTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Mechanical endurance, metrological inspection, and coating durability evaluations carried out under calibrated laboratory conditions.
+                Mechanical endurance, metrological inspection, and coating durability evaluations carried out under calibrated testing conditions.
               </p>
             </div>
 
@@ -740,7 +753,7 @@ export default function HingesTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-slate-300 text-sm max-w-xl mx-auto mt-2">
-                Follow these technical guidelines when preparing and dispatching hardware specimens to our laboratory facility in Noida.
+                Follow these technical guidelines when preparing and dispatching hardware specimens to our testing facility in Noida.
               </p>
             </div>
 
@@ -813,7 +826,7 @@ export default function HingesTestingPage() {
                   Need Reliable Hinges &amp; Hardware Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified test reports.
                 </p>
               </div>
 

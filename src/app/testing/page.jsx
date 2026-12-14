@@ -1,14 +1,48 @@
 import TestingHubClient from "./TestingHubClient";
 
 export const metadata = {
-  title:
-    "Material Testing Laboratory Services | Minu Quality Testing Laboratories",
+  title: "Material Testing Services",
   description:
-    "Professional laboratory testing services for Wood, Plywood, Water, Furniture, Hinges, Cement, Aggregates, Soil, and Concrete Paver Blocks. Standard methods compliant with national and international quality standards.",
+    "Professional testing services for Wood, Plywood, Water, Furniture, Hinges, Cement, Aggregates, Soil, and Concrete Paver Blocks. Standard methods compliant with national and international quality standards.",
   keywords:
-    "Material Testing Laboratory, Water Testing, Wood Testing, Plywood Testing, Soil Testing, Aggregates Testing, Cement Testing, Furniture Testing, Hinges Testing, Concrete Paver Block Testing, Testing Lab Delhi NCR, Minu Quality Testing Laboratories Private Limited",
+    "Material Testing Services, Water Testing, Wood Testing, Plywood Testing, Soil Testing, Aggregates Testing, Cement Testing, Furniture Testing, Hinges Testing, Concrete Paver Block Testing, Testing Lab Delhi NCR, Minu Quality Testing Laboratories Private Limited",
   alternates: {
     canonical: "https://mqtlab.com/testing",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "Material Testing Services | MQTL Noida",
+    description:
+      "Comprehensive third-party testing services for wood, plywood, water, furniture, hinges, cement, soil, aggregates, and concrete paver blocks in Noida & Delhi NCR.",
+    url: "https://mqtlab.com/testing",
+    siteName: "MQT Lab",
+    images: [
+      {
+        url: "/hero-lab.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MQTL Material Testing Services Directory",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Material Testing Services | MQTL Noida",
+    description:
+      "Explore 9 specialized material testing disciplines at Minu Quality Testing Laboratories, Sector 155, Noida.",
+    images: ["/hero-lab.jpg"],
   },
 };
 
@@ -19,9 +53,9 @@ const structuredSchema = {
       "@type": "CollectionPage",
       "@id": "https://mqtlab.com/testing#page",
       url: "https://mqtlab.com/testing",
-      name: "Materials Testing Laboratory Services - Minu Quality Testing Laboratories",
+      name: "Materials Testing Services - Minu Quality Testing Laboratories",
       description:
-        "Comprehensive third-party materials testing laboratory services for civil construction, timber, water, and mechanical hardware.",
+        "Comprehensive third-party materials testing services for civil construction, timber, water, and mechanical hardware.",
       mainEntity: {
         "@type": "ItemList",
         itemListElement: [

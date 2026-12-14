@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Contact Us | Material Testing Laboratory in Noida & Delhi NCR",
+  title: "Contact Us | Material Testing Lab in Noida",
   description:
     "Contact Minu Quality Testing Laboratories Private Limited (Plot No. 79, Sector 155, Noida) for material testing inquiries, quotations, and sample drop-off guidance. Call +91 99712 34474 or email info@mqtlab.com.",
   keywords: [
@@ -20,7 +20,7 @@ export const metadata = {
     siteName: "Minu Quality Testing Laboratories Private Limited",
     images: [
       {
-        url: "/testing/laboratory-banner.png",
+        url: "/hero-lab.jpg",
         width: 1200,
         height: 630,
         alt: "MQTL Laboratory Contact Desk",
@@ -33,7 +33,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Contact MQTL | Material Testing Lab Noida",
     description: "Submit testing inquiries or visit Plot 79, Sector 155, Noida.",
-    images: ["/testing/laboratory-banner.png"],
+    images: ["/hero-lab.jpg"],
   },
 };
 

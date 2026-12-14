@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -35,12 +36,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Plywood Testing Services & Laboratory in India | MQTL",
+  title: "Plywood Testing Services in India | MQTL",
   description:
-    "Leading plywood testing laboratory in Noida, Delhi NCR. Quality testing for glue shear strength, moisture content, static bending (MOR/MOE), density & water resistance.",
+    "Leading plywood testing facility in Noida, Delhi NCR. Quality testing for glue shear strength, moisture content, static bending (MOR/MOE), density & water resistance.",
   keywords: [
     "Plywood Testing Services",
-    "Plywood Testing Laboratory",
+    "Plywood Testing Services",
     "Plywood Testing Lab Noida",
     "Plywood Testing Delhi NCR",
     "Glue Shear Strength Test Plywood",
@@ -49,7 +50,7 @@ export const metadata = {
     "Water Resistance Test Plywood",
     "Commercial Plywood Testing Lab",
     "Marine Plywood Testing Lab",
-    "Plywood Quality Evaluation Laboratory",
+    "Plywood Quality Evaluation Services",
     "Minu Quality Testing Laboratories Private Limited",
     "MQTL Lab",
   ],
@@ -70,7 +71,7 @@ export const metadata = {
   openGraph: {
     title: "Plywood Testing Services & Quality Testing Lab - MQTL",
     description:
-      "Professional plywood testing laboratory providing glue shear strength, moisture content, flexural bending, water resistance, and panel durability evaluations in Delhi NCR.",
+      "Professional plywood testing facility providing glue shear strength, moisture content, flexural bending, water resistance, and panel durability evaluations in Delhi NCR.",
     url: "https://mqtlab.com/testing/plywood-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -78,7 +79,7 @@ export const metadata = {
         url: "/plywood-testing-service.jpeg",
         width: 1200,
         height: 630,
-        alt: "MQTL Plywood Testing Laboratory Noida",
+        alt: "MQTL Plywood Testing Noida",
       },
     ],
     locale: "en_IN",
@@ -88,7 +89,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Plywood Testing Services & Quality Testing Lab - MQTL",
     description:
-      "Professional plywood testing laboratory providing comprehensive mechanical, adhesive, and durability testing in Delhi NCR.",
+      "Professional plywood testing facility providing comprehensive mechanical, adhesive, and durability testing in Delhi NCR.",
     images: ["/plywood-testing-service.jpeg"],
   },
 };
@@ -201,9 +202,9 @@ const processSteps = [
   {
     step: "04",
     badgeColor: "bg-[#0f2942]",
-    title: "Laboratory Report",
+    title: "Verified Test Report",
     description:
-      "A tamper-proof, QR-coded laboratory test report is issued with verified quantitative results.",
+      "A tamper-proof, QR-coded test report is issued with verified quantitative results.",
     icon: FileCheck,
   },
 ];
@@ -280,7 +281,7 @@ const industriesServed = [
 const faqs = [
   {
     q: "What types and grades of plywood are tested at MQTL?",
-    a: "Our laboratory tests all commercial and industrial plywood grades including Moisture Resistant (MR Grade), Boiling Water Resistant (BWR Grade), Marine Plywood (BWP Grade), Film-Faced Shuttering Plywood, Fire-Retardant Plywood, Blockboards, and Flush Doors.",
+    a: "Our facility tests all commercial and industrial plywood grades including Moisture Resistant (MR Grade), Boiling Water Resistant (BWR Grade), Marine Plywood (BWP Grade), Film-Faced Shuttering Plywood, Fire-Retardant Plywood, Blockboards, and Flush Doors.",
   },
   {
     q: "Why is glue shear strength testing critical for plywood?",
@@ -292,7 +293,7 @@ const faqs = [
   },
   {
     q: "How are plywood test results reported and certified?",
-    a: "Upon completion of mechanical, moisture, and adhesive evaluations, verified laboratory test certificates are issued documenting glue shear strength, modulus of rupture, and observed failure modes with complete sample traceability.",
+    a: "Upon completion of mechanical, moisture, and adhesive evaluations, verified test certificates are issued documenting glue shear strength, modulus of rupture, and observed failure modes with complete sample traceability.",
   },
   {
     q: "What specimen sizes are required for plywood testing?",
@@ -300,15 +301,15 @@ const faqs = [
   },
   {
     q: "Are MQTL test certificates recognized by builders and architects?",
-    a: "Yes. Minu Quality Testing Laboratories Private Limited (MQTL) operates strictly under recognized quality management systems and calibrated test procedures. Our laboratory test reports are trusted by leading builders, architectural studios, interior contractors, and furniture manufacturers across Delhi NCR, Noida, Greater Noida, and nationwide.",
+    a: "Yes. Minu Quality Testing Laboratories Private Limited (MQTL) operates strictly under recognized quality management systems and calibrated test procedures. Our test reports are trusted by leading builders, architectural studios, interior contractors, and furniture manufacturers across Delhi NCR, Noida, Greater Noida, and nationwide.",
   },
   {
     q: "Can you test concrete shuttering and film-faced plywood?",
     a: "Yes. We conduct cyclic water immersion tests, surface abrasion tests, cross-breaking flexural strength tests, and glue adhesion tests on film-faced shuttering plywood to evaluate durability across multiple concrete pouring cycles.",
   },
   {
-    q: "How can I submit plywood samples to MQTL Laboratory?",
-    a: "You can deliver test specimens directly to our laboratory at Plot No. 79, Sector 155, Noida, Gautam Buddha Nagar, Uttar Pradesh 201310, India, or send them via courier with a formal testing requisition slip. Our technical team can guide you on the exact sample quantity needed.",
+    q: "How can I submit plywood samples to MQTL?",
+    a: "You can deliver test specimens directly to our testing facility at Plot No. 79, Sector 155, Noida, Gautam Buddha Nagar, Uttar Pradesh 201310, India, or send them via courier with a formal testing requisition slip. Our technical team can guide you on the exact sample quantity needed.",
   },
 ];
 
@@ -319,7 +320,7 @@ export default function PlywoodTestingPage() {
       {
         "@type": "Service",
         "@id": "https://mqtlab.com/testing/plywood-testing#service",
-        name: "Plywood Testing Services & Quality Evaluation Laboratory",
+        name: "Plywood Testing Services & Quality Evaluation",
         serviceType: "Plywood & Engineered Panel Testing",
         provider: {
           "@type": "LocalBusiness",
@@ -365,7 +366,7 @@ export default function PlywoodTestingPage() {
           { "@type": "Country", name: "India" },
         ],
         description:
-          "Professional plywood and wood panel testing laboratory providing moisture, bending, glue shear, density, and durability testing.",
+          "Professional plywood and wood panel testing facility providing moisture, bending, glue shear, density, and durability testing.",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Plywood Testing Parameters",
@@ -443,11 +444,11 @@ export default function PlywoodTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Plywood Testing Services &amp; Quality Evaluation Laboratory
+                Plywood Testing Services &amp; Quality Evaluation
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate glue shear bonding strength,
+                Professional testing to evaluate glue shear bonding strength,
                 moisture resistance, static bending flexural stiffness (MOR &amp; MOE), density,
                 and structural durability of commercial, marine, and engineered plywood panels.
               </p>
@@ -491,20 +492,26 @@ export default function PlywoodTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Glue Shear Bond", "Moisture Content", "Boiling Water Cycle", "Bending MOR & MOE", "Density"]}
+                summary="Trusted QR-verified test reports for panel mills, furniture makers, architects, and builders."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/plywood-testing-hero-banner.png"
-                alt="Plywood testing laboratory machinery and sample evaluation"
+                alt="Plywood testing machinery and sample evaluation"
                 fill
                 priority
                 className="object-cover object-[right_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -520,11 +527,11 @@ export default function PlywoodTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Plywood Testing Services &amp; Quality Evaluation Laboratory
+                  Plywood Testing Services &amp; Quality Evaluation
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate glue shear bonding strength,
+                  Professional testing to evaluate glue shear bonding strength,
                   moisture resistance, static bending flexural stiffness (MOR &amp; MOE), density,
                   and structural durability of commercial, marine, and engineered plywood panels.
                 </p>
@@ -561,10 +568,16 @@ export default function PlywoodTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Glue Shear Bond", "Moisture Content", "Boiling Water Cycle", "Bending MOR & MOE", "Density"]}
+                  summary="Tamper-proof, QR-verified reports trusted by plywood mills, furniture makers, architects, and builders."
+                />
               </div>
             </div>
           </div>
@@ -613,14 +626,14 @@ export default function PlywoodTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Facility Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
               <div className="relative h-[320px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md border border-gray-100">
                 <Image
                   src="/plywood-testing-service.jpeg"
-                  alt="Plywood veneer bonding and strength evaluation in laboratory"
+                  alt="Plywood veneer bonding and strength evaluation"
                   fill
                   className="object-cover"
                 />
@@ -628,11 +641,11 @@ export default function PlywoodTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Plywood Testing &amp; Quality Verification Laboratory
+                  Professional Plywood Testing &amp; Quality Verification
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable plywood testing services to
+                  Our facility provides reliable plywood testing services to
                   evaluate the physical, mechanical, and adhesive properties of
                   plywood sheets, blockboards, and flush doors used in modern
                   construction, interior architecture, and furniture
@@ -705,7 +718,7 @@ export default function PlywoodTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Comprehensive mechanical, adhesive, and durability evaluations carried out under calibrated laboratory conditions.
+                Comprehensive mechanical, adhesive, and durability evaluations carried out under calibrated testing conditions.
               </p>
             </div>
 
@@ -885,7 +898,7 @@ export default function PlywoodTestingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-500/15 border border-red-500/30 px-3.5 py-1 rounded-full">
-                Laboratory Advantage
+                Testing Advantage
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
                 Why Industry Leaders Choose MQTL
@@ -922,7 +935,7 @@ export default function PlywoodTestingPage() {
                   Standard Testing Protocols
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of laboratory test reports.
+                  Systematic testing workflows following national &amp; international test standards with prompt, scheduled delivery of test reports.
                 </p>
               </div>
 
@@ -980,7 +993,7 @@ export default function PlywoodTestingPage() {
                   Need Reliable Plywood &amp; Panel Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified test reports.
                 </p>
               </div>
 

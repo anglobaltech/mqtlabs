@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -31,12 +32,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Concrete Paver Block Testing Services & Laboratory | MQTL",
+  title: "Concrete Paver Block Testing Services | MQTL",
   description:
-    "Professional concrete paver block testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for compressive strength, water absorption, abrasion resistance, tensile splitting, and dimensions as per standard engineering specifications.",
+    "Professional concrete paver block testing services by MQTL in Noida, Delhi NCR. Accurate testing for compressive strength, water absorption, abrasion resistance, tensile splitting, and dimensions as per standard engineering specifications.",
   keywords: [
     "Concrete Paver Block Testing Services",
-    "Paver Block Testing Laboratory",
+    "Paver Block Testing Center",
     "Paver Block Testing Lab Noida",
     "Compressive Strength Paver Blocks Delhi NCR",
     "Water Absorption Test Paver Blocks",
@@ -64,7 +65,7 @@ export const metadata = {
   openGraph: {
     title: "Concrete Paver Block Testing Services & Quality Lab - MQTL",
     description:
-      "Professional precast concrete paver block testing laboratory providing compressive strength, water absorption, abrasion resistance, and dimension testing in Delhi NCR.",
+      "Professional precast concrete paver block testing services providing compressive strength, water absorption, abrasion resistance, and dimension testing in Delhi NCR.",
     url: "https://mqtlab.com/testing/concrete-paver-block-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -72,7 +73,7 @@ export const metadata = {
         url: "/paverBlockTesting.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Concrete Paver Block Testing Laboratory Noida",
+        alt: "MQTL Concrete Paver Block Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -82,7 +83,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Concrete Paver Block Testing Services & Quality Lab - MQTL",
     description:
-      "Professional concrete paver block testing laboratory providing comprehensive physical, mechanical, and durability testing.",
+      "Professional concrete paver block testing services providing comprehensive physical, mechanical, and durability testing.",
     images: ["/paverBlockTesting.jpg"],
   },
 };
@@ -97,7 +98,7 @@ const testServices = [
   {
     title: "Water Absorption Test",
     description:
-      "Measures 24-hour immersion water intake to assess porosity and durability under wet weather (limit ≤ 6.0% average mass gain; ≤ 7.0% individual) under standard laboratory methods.",
+      "Measures 24-hour immersion water intake to assess porosity and durability under wet weather (limit ≤ 6.0% average mass gain; ≤ 7.0% individual) under standard test methods.",
     icon: FlaskConical,
   },
   {
@@ -199,7 +200,7 @@ const processSteps = [
   {
     step: "5",
     title: "Report Issuance",
-    description: "Verification of parameters against standard quality limits and verified laboratory reports issued.",
+    description: "Verification of parameters against standard quality limits and verified test reports issued.",
     icon: FileText,
     badgeColor: "bg-slate-800",
   },
@@ -220,7 +221,7 @@ const sampleGuidelines = [
   },
   {
     title: "Intake & Delivery",
-    description: "Deliver directly to our laboratory facility at Plot No. 79, Sector 155, Noida (201310), accompanied by a test requisition form indicating paver thickness and design grade.",
+    description: "Deliver directly to our testing facility at Plot No. 79, Sector 155, Noida (201310), accompanied by a test requisition form indicating paver thickness and design grade.",
   },
 ];
 
@@ -265,12 +266,12 @@ const faqs = [
     a: "For two-layer (two-stage cast) paver blocks featuring a decorative or colored top surface, standard guidelines mandate a minimum wearing layer thickness of 6.0 mm. This layer must be dense, homogenous, and mechanically bonded to the base concrete matrix to prevent delamination under traffic shear forces.",
   },
   {
-    q: "How many paver block samples are needed for complete laboratory testing?",
+    q: "How many paver block samples are needed for complete testing?",
     a: "We recommend submitting a minimum of 8 to 16 matching paver blocks from the same production lot. This provides adequate specimens for compressive strength testing (8 specimens), water absorption testing (3 specimens), abrasion resistance (3 specimens), and dimensional tolerance verification.",
   },
   {
     q: "How are paver block test results reported to clients?",
-    a: "Test results—including dimensional verification, water absorption percentage, and equivalent compressive strength values—are documented in official verified laboratory test certificates.",
+    a: "Test results—including dimensional verification, water absorption percentage, and equivalent compressive strength values—are documented in official verified test certificates.",
   },
 ];
 
@@ -340,11 +341,11 @@ export default function ConcretePaverBlockTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Concrete Paver Block Testing Services &amp; Laboratory
+                Concrete Paver Block Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate compressive strength, water absorption,
+                Professional testing services to evaluate compressive strength, water absorption,
                 abrasion resistance, tensile splitting, dimensions, and wearing layer thickness for precast
                 interlocking paver blocks.
               </p>
@@ -388,20 +389,26 @@ export default function ConcretePaverBlockTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Compressive Strength", "Water Absorption", "Abrasion Resistance", "Tensile Splitting", "Dimensional Check"]}
+                summary="Built for municipal pathways, heavy industrial yards, and commercial paving with QR-verified batch reports."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/concrete-block-testing-services.png"
-                alt="Concrete paver block testing laboratory equipment and paving stones"
+                alt="Concrete paver block testing equipment and paving stones"
                 fill
                 priority
                 className="object-cover object-[center_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -417,11 +424,11 @@ export default function ConcretePaverBlockTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Concrete Paver Block Testing Services &amp; Laboratory
+                  Concrete Paver Block Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate compressive strength, water absorption,
+                  Professional testing services to evaluate compressive strength, water absorption,
                   abrasion resistance, tensile splitting, dimensions, and wearing layer thickness for precast
                   interlocking paver blocks.
                 </p>
@@ -458,10 +465,16 @@ export default function ConcretePaverBlockTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Compressive Strength", "Water Absorption", "Abrasion Resistance", "Tensile Splitting", "Dimensional Check"]}
+                  summary="Confirming durability for municipal roads, industrial yards, and commercial paving with QR-verified batch reports."
+                />
               </div>
             </div>
           </div>
@@ -510,7 +523,7 @@ export default function ConcretePaverBlockTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -525,11 +538,11 @@ export default function ConcretePaverBlockTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Paver Block Quality Evaluation Laboratory
+                  Professional Paver Block Quality Evaluation
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable testing services for precast concrete interlocking
+                  MQTL provides reliable testing services for precast concrete interlocking
                   paver blocks used across pedestrian footpaths, city thoroughfares, petrol pump forecourts,
                   and heavy-duty container freight stations.
                 </p>
@@ -598,7 +611,7 @@ export default function ConcretePaverBlockTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Standardized physical, mechanical, and dimensional evaluations performed under controlled laboratory conditions.
+                Standardized physical, mechanical, and dimensional evaluations performed under controlled testing conditions.
               </p>
             </div>
 
@@ -735,7 +748,7 @@ export default function ConcretePaverBlockTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-slate-300 text-sm max-w-xl mx-auto mt-2">
-                Follow these technical guidelines when preparing and dispatching paver block samples to our laboratory facility in Noida.
+                Follow these technical guidelines when preparing and dispatching paver block samples to our testing facility in Noida.
               </p>
             </div>
 
@@ -808,7 +821,7 @@ export default function ConcretePaverBlockTestingPage() {
                   Need Reliable Paver Block Quality Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule specimen evaluation, request customized batch testing, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule specimen evaluation, request customized batch testing, or obtain verified test reports.
                 </p>
               </div>
 

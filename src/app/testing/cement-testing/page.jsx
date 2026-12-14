@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -32,12 +33,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Cement Testing Services & Quality Evaluation Laboratory | MQTL",
+  title: "Cement Testing Services & Quality Evaluation | MQTL",
   description:
-    "Professional cement testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for 3, 7, 28-day compressive strength, setting time, soundness, fineness, consistency & chemical composition.",
+    "Professional cement testing services by MQTL in Noida, Delhi NCR. Accurate testing for 3, 7, 28-day compressive strength, setting time, soundness, fineness, consistency & chemical composition.",
   keywords: [
     "Cement Testing Services",
-    "Cement Testing Laboratory",
+    "Cement Testing Center",
     "Cement Testing Lab Noida",
     "Cement Compressive Strength Test Delhi NCR",
     "Vicat Setting Time Test Cement",
@@ -66,7 +67,7 @@ export const metadata = {
   openGraph: {
     title: "Cement Testing Services & Quality Lab - MQTL",
     description:
-      "Professional cement testing laboratory providing compressive strength, setting time, soundness, fineness, and chemical analysis in Delhi NCR.",
+      "Professional cement testing services providing compressive strength, setting time, soundness, fineness, and chemical analysis in Delhi NCR.",
     url: "https://mqtlab.com/testing/cement-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -74,7 +75,7 @@ export const metadata = {
         url: "/Cement Testing.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Cement Testing Laboratory Noida",
+        alt: "MQTL Cement Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -84,7 +85,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Cement Testing Services & Quality Lab - MQTL",
     description:
-      "Professional cement testing laboratory providing comprehensive physical, mechanical, and chemical testing.",
+      "Professional cement testing services providing comprehensive physical, mechanical, and chemical testing.",
     images: ["/Cement Testing.jpg"],
   },
 };
@@ -123,7 +124,7 @@ const testServices = [
   {
     title: "Chemical Composition & LOI Analysis",
     description:
-      "Analyzes critical chemical markers including Loss on Ignition (LOI ≤ 5.0%), Insoluble Residue (IR ≤ 5.0%), Magnesia (MgO ≤ 6.0%), and Lime Saturation Factor (LSF) using laboratory chemical analysis.",
+      "Analyzes critical chemical markers including Loss on Ignition (LOI ≤ 5.0%), Insoluble Residue (IR ≤ 5.0%), Magnesia (MgO ≤ 6.0%), and Lime Saturation Factor (LSF) using precise chemical analysis.",
     icon: FlaskConical,
   },
   {
@@ -173,7 +174,7 @@ const processSteps = [
   {
     step: "1",
     title: "Intake & Check",
-    description: "Inspection of sealed packages, moisture exclusion check, and laboratory batch logging.",
+    description: "Inspection of sealed packages, moisture exclusion check, and batch logging.",
     icon: PackageCheck,
     badgeColor: "bg-red-500",
   },
@@ -222,7 +223,7 @@ const sampleGuidelines = [
   },
   {
     title: "Safe Transport",
-    description: "Ensure sample packages are securely sealed and protected from rain, dampness, and moisture during transport to our laboratory.",
+    description: "Ensure sample packages are securely sealed and protected from rain, dampness, and moisture during transport to our testing facility.",
   },
 ];
 
@@ -234,12 +235,12 @@ const whyChooseFeatures = [
   },
   {
     title: "Documented Protocols",
-    description: "Every test method follows validated laboratory standard operating procedures and technical quality protocols.",
+    description: "Every test method follows validated standard operating procedures and technical quality protocols.",
     icon: FileSpreadsheet,
   },
   {
     title: "Milestone Reporting",
-    description: "Interim reports for consistency, setting time, and 3/7-day strength, followed by final 28-day verified laboratory reports.",
+    description: "Interim reports for consistency, setting time, and 3/7-day strength, followed by final 28-day verified test reports.",
     icon: Clock,
   },
   {
@@ -272,7 +273,7 @@ const faqs = [
   },
   {
     q: "How are cement test results reported for compressive strength milestones?",
-    a: "Preliminary parameters—including normal consistency, initial/final setting time, Le Chatelier soundness, and Blaine fineness—are evaluated initially. Compressive strength evaluations follow standard curing schedules, with interim updates for 3-day and 7-day milestones and comprehensive final verified laboratory reports.",
+    a: "Preliminary parameters—including normal consistency, initial/final setting time, Le Chatelier soundness, and Blaine fineness—are evaluated initially. Compressive strength evaluations follow standard curing schedules, with interim updates for 3-day and 7-day milestones and comprehensive final verified test reports.",
   },
 ];
 
@@ -342,11 +343,11 @@ export default function CementTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Cement Testing Services &amp; Laboratory
+                Cement Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate 3, 7, and 28-day compressive strength,
+                Professional testing services to evaluate 3, 7, and 28-day compressive strength,
                 Vicat initial and final setting times, Le Chatelier soundness, Blaine fineness, and chemical
                 composition for OPC, PPC, and blended cements.
               </p>
@@ -390,20 +391,26 @@ export default function CementTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Compressive Strength", "Vicat Setting Time", "Soundness", "Blaine Fineness", "Chemical Analysis"]}
+                summary="Controlled curing and testing workflows for builders, RMC batching plants, and EPC infrastructure teams."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[380px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/cement-testing-services.png"
-                alt="Cement testing laboratory equipment and mortar cubes"
+                alt="Cement testing equipment and mortar cubes"
                 fill
                 priority
                 className="object-cover object-[center_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -419,11 +426,11 @@ export default function CementTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Cement Testing Services &amp; Laboratory
+                  Cement Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate 3, 7, and 28-day compressive strength,
+                  Professional testing services to evaluate 3, 7, and 28-day compressive strength,
                   Vicat initial and final setting times, Le Chatelier soundness, Blaine fineness, and chemical
                   composition for OPC, PPC, and blended cements.
                 </p>
@@ -460,10 +467,16 @@ export default function CementTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Compressive Strength", "Vicat Setting Time", "Soundness", "Blaine Fineness", "Chemical Analysis"]}
+                  summary="Controlled curing and testing workflows delivering traceable reports for builders, RMC plants, and EPC teams."
+                />
               </div>
             </div>
           </div>
@@ -512,7 +525,7 @@ export default function CementTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -527,11 +540,11 @@ export default function CementTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Cement Quality Evaluation Laboratory
+                  Professional Cement Quality Evaluation
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable cement testing services to evaluate the physical,
+                  MQTL provides reliable cement testing services to evaluate the physical,
                   mechanical, and chemical properties of hydraulic cements used in civil infrastructure,
                   commercial construction, and ready-mix concrete production.
                 </p>
@@ -600,7 +613,7 @@ export default function CementTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Standardized physical, mechanical, and chemical evaluations performed under controlled laboratory conditions.
+                Standardized physical, mechanical, and chemical evaluations performed under controlled testing conditions.
               </p>
             </div>
 
@@ -738,7 +751,7 @@ export default function CementTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-slate-300 text-sm max-w-xl mx-auto mt-2">
-                Follow these technical guidelines when preparing and dispatching cement samples to our laboratory facility in Noida.
+                Follow these technical guidelines when preparing and dispatching cement samples to our testing facility in Noida.
               </p>
             </div>
 
@@ -811,7 +824,7 @@ export default function CementTestingPage() {
                   Need Reliable Cement Quality Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule specimen testing, request customized quote batches, or obtain verified test reports.
                 </p>
               </div>
 

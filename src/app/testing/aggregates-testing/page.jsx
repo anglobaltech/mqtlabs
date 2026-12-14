@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroScopeCard from "../_components/HeroScopeCard";
 import {
   Shield,
   Settings,
@@ -31,12 +32,12 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Aggregates Testing Services & Quality Evaluation Laboratory | MQTL",
+  title: "Aggregates Testing Services & Quality Evaluation | MQTL",
   description:
-    "Professional aggregates testing services by MQTL laboratory in Noida, Delhi NCR. Accurate testing for sieve analysis, crushing value (ACV), impact value (AIV), Los Angeles abrasion, flakiness, elongation, and water absorption.",
+    "Professional aggregates testing services by MQTL in Noida, Delhi NCR. Accurate testing for sieve analysis, crushing value (ACV), impact value (AIV), Los Angeles abrasion, flakiness, elongation, and water absorption.",
   keywords: [
     "Aggregates Testing Services",
-    "Aggregates Testing Laboratory",
+    "Aggregates Testing Center",
     "Aggregates Testing Lab Noida",
     "Coarse Aggregate Crushing Value Test Delhi NCR",
     "Aggregate Impact Value Test Noida",
@@ -66,7 +67,7 @@ export const metadata = {
   openGraph: {
     title: "Aggregates Testing Services & Quality Lab - MQTL",
     description:
-      "Professional aggregates testing laboratory providing sieve analysis, crushing value, impact value, abrasion, flakiness, and water absorption in Delhi NCR.",
+      "Professional aggregates testing services providing sieve analysis, crushing value, impact value, abrasion, flakiness, and water absorption in Delhi NCR.",
     url: "https://mqtlab.com/testing/aggregates-testing",
     siteName: "MQTL - Minu Quality Testing Laboratories Private Limited",
     images: [
@@ -74,7 +75,7 @@ export const metadata = {
         url: "/Aggregates Testing.jpg",
         width: 1200,
         height: 630,
-        alt: "MQTL Aggregates Testing Laboratory Noida",
+        alt: "MQTL Aggregates Testing Facility Noida",
       },
     ],
     locale: "en_IN",
@@ -84,7 +85,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Aggregates Testing Services & Quality Lab - MQTL",
     description:
-      "Professional aggregates testing laboratory providing comprehensive physical, mechanical, and grading analysis.",
+      "Professional aggregates testing services providing comprehensive physical, mechanical, and grading analysis.",
     images: ["/Aggregates Testing.jpg"],
   },
 };
@@ -173,7 +174,7 @@ const processSteps = [
   {
     step: "1",
     title: "Sampling & Intake",
-    description: "Inspection of sealed sample bags, batch identification, and laboratory intake logging.",
+    description: "Inspection of sealed sample bags, batch identification, and intake logging.",
     icon: PackageCheck,
     badgeColor: "bg-red-500",
   },
@@ -222,7 +223,7 @@ const sampleGuidelines = [
   },
   {
     title: "Intake & Delivery",
-    description: "Deliver directly to our laboratory facility at Plot No. 79, Sector 155, Noida (201310), accompanied by a test requisition form detailing required standard parameters.",
+    description: "Deliver directly to our testing facility at Plot No. 79, Sector 155, Noida (201310), accompanied by a test requisition form detailing required standard parameters.",
   },
 ];
 
@@ -239,7 +240,7 @@ const whyChooseFeatures = [
   },
   {
     title: "Verified Test Certificates",
-    description: "Standard mechanical and physical test certificates issued promptly following laboratory evaluation.",
+    description: "Standard mechanical and physical test certificates issued promptly following technical evaluation.",
     icon: CheckCircle2,
   },
   {
@@ -263,7 +264,7 @@ const faqs = [
     a: "Flaky and elongated stones have high surface-to-volume ratios and tend to orient themselves in horizontal planes during compaction. They break easily under load, entrap water and air pockets underneath their flat surfaces, increase the concrete's water demand, and reduce workability, resulting in honeycombed, weak concrete.",
   },
   {
-    q: "How much aggregate sample is required for laboratory testing?",
+    q: "How much aggregate sample is required for testing?",
     a: "For complete coarse aggregate testing (sieve analysis, crushing value, impact value, abrasion, flakiness, and specific gravity), we recommend submitting 30 kg to 50 kg of representative material. For fine aggregate (sand or M-sand), 15 kg to 20 kg is sufficient. Samples should be collected from multiple stockpile locations to ensure true representation.",
   },
   {
@@ -342,11 +343,11 @@ export default function AggregatesTestingPage() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2.5 animate-fade-in-up animation-delay-100">
-                Aggregates Testing Services &amp; Laboratory
+                Aggregates Testing Services
               </h1>
 
               <p className="text-slate-300 text-xs sm:text-[14px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                Professional laboratory testing to evaluate coarse and fine concrete aggregates, river sand, M-sand,
+                Professional testing services to evaluate coarse and fine concrete aggregates, river sand, M-sand,
                 and road base gravel. Accurate testing for sieve analysis, crushing value (ACV), impact value (AIV),
                 abrasion, flakiness, and water absorption.
               </p>
@@ -390,20 +391,26 @@ export default function AggregatesTestingPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
               </div>
+
+              <HeroScopeCard
+                className="mt-3.5 animate-fade-in-up animation-delay-400"
+                tags={["Sieve Gradation", "Crushing & Impact", "LA Abrasion", "Flakiness Index", "Water Absorption"]}
+                summary="Helping construction engineers, highway contractors, and RMC plants verify mix durability and sub-base stability."
+              />
             </div>
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[420px] items-center text-white">
+          <div className="hidden lg:flex relative w-full aspect-[2.75/1] min-h-[490px] items-center text-white">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src="/testing/aggregate-testing-services.png"
-                alt="Aggregates testing laboratory equipment and stone specimens"
+                alt="Aggregates testing equipment and stone specimens"
                 fill
                 priority
                 className="object-cover object-[center_center] transition-transform duration-700 hover:scale-[1.01]"
@@ -419,11 +426,11 @@ export default function AggregatesTestingPage() {
                 </p>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12] mb-3 drop-shadow-sm animate-fade-in-up animation-delay-100">
-                  Aggregates Testing Services &amp; Laboratory
+                  Aggregates Testing Services
                 </h1>
 
                 <p className="text-slate-100 font-normal text-sm sm:text-base md:text-[16px] leading-relaxed mb-5 animate-fade-in-up animation-delay-200">
-                  Professional laboratory testing to evaluate coarse and fine concrete aggregates, river sand, M-sand,
+                  Professional testing services to evaluate coarse and fine concrete aggregates, river sand, M-sand,
                   and road base gravel. Accurate testing for sieve analysis, crushing value (ACV), impact value (AIV),
                   abrasion, flakiness, and water absorption.
                 </p>
@@ -460,10 +467,16 @@ export default function AggregatesTestingPage() {
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="text-xs sm:text-[13px] font-bold text-white">
-                      Laboratory Reports
+                      Verified Test Reports
                     </span>
                   </div>
                 </div>
+
+                <HeroScopeCard
+                  className="mt-4 animate-fade-in-up animation-delay-400"
+                  tags={["Sieve Gradation", "Crushing & Impact", "LA Abrasion", "Flakiness Index", "Water Absorption"]}
+                  summary="Helping construction engineers, highway contractors, and batching plants verify mix durability and road base quality."
+                />
               </div>
             </div>
           </div>
@@ -512,14 +525,14 @@ export default function AggregatesTestingPage() {
           </div>
         </section>
 
-        {/* Laboratory Overview */}
+        {/* Service Overview */}
         <section className="py-14 sm:py-20 bg-white reveal-on-scroll">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
               <div className="relative h-[320px] sm:h-[380px] rounded-2xl overflow-hidden shadow-md border border-gray-100">
                 <Image
                   src="/testing/aggregate-testing.png"
-                  alt="Coarse and fine aggregates undergoing physical laboratory evaluation"
+                  alt="Coarse and fine aggregates undergoing physical testing evaluation"
                   fill
                   className="object-cover"
                 />
@@ -527,11 +540,11 @@ export default function AggregatesTestingPage() {
 
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  Professional Aggregates Quality Evaluation Laboratory
+                  Professional Aggregates Quality Evaluation
                 </h2>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed mb-4">
-                  Our laboratory provides reliable aggregates testing services to evaluate the physical,
+                  MQTL provides reliable aggregates testing services to evaluate the physical,
                   mechanical, and geological characteristics of natural gravel, crushed stone, manufactured sand (M-sand),
                   and road base materials used across infrastructure and building projects.
                 </p>
@@ -600,7 +613,7 @@ export default function AggregatesTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-sm text-gray-500 max-w-xl mx-auto mt-2">
-                Standardized physical, mechanical, and grading evaluations performed under controlled laboratory conditions.
+                Standardized physical, mechanical, and grading evaluations performed under controlled testing conditions.
               </p>
             </div>
 
@@ -737,7 +750,7 @@ export default function AggregatesTestingPage() {
               </h2>
               <div className="w-12 h-0.5 bg-red-500 mx-auto mt-3 rounded-full" />
               <p className="text-slate-300 text-sm max-w-xl mx-auto mt-2">
-                Follow these technical guidelines when preparing and dispatching aggregate samples to our laboratory facility in Noida.
+                Follow these technical guidelines when preparing and dispatching aggregate samples to our testing facility in Noida.
               </p>
             </div>
 
@@ -810,7 +823,7 @@ export default function AggregatesTestingPage() {
                   Need Reliable Aggregates Quality Testing?
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Connect with our testing experts in Noida to schedule aggregate evaluation, request customized batch testing, or obtain verified laboratory test reports.
+                  Connect with our testing experts in Noida to schedule aggregate evaluation, request customized batch testing, or obtain verified test reports.
                 </p>
               </div>
 

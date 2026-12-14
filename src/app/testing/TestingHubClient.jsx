@@ -204,12 +204,12 @@ const ALL_SERVICES = [
 
 const testingFaqs = [
   {
-    q: "How can I submit material samples for laboratory testing?",
+    q: "How can I submit material samples for testing?",
     a: "You can submit material samples by contacting our technical team via phone or email, or by scheduling a dispatch with our coordinators. We recommend reaching out prior to dispatch to confirm required sample quantities, dimensions, and protective packaging requirements.",
   },
   {
-    q: "How are laboratory test certificates issued and delivered?",
-    a: "Following the completion of physical, mechanical, and chemical evaluations, verified laboratory test certificates are issued with full sample traceability and delivered securely in digital format or certified hard copy.",
+    q: "How are test certificates issued and delivered?",
+    a: "Following the completion of physical, mechanical, and chemical evaluations, verified test certificates are issued with full sample traceability and delivered securely in digital format or certified hard copy.",
   },
   {
     q: "Are MQTL test reports acceptable for government and commercial tenders?",
@@ -217,7 +217,7 @@ const testingFaqs = [
   },
   {
     q: "Can you provide bulk testing contracts or recurring QC agreements for projects?",
-    a: "Yes. We offer long-term quality control testing partnerships for builders, EPC contractors, plywood mills, and industrial manufacturers. Corporate contracts include priority queueing, dedicated laboratory coordination, and volume-discounted rates.",
+    a: "Yes. We offer long-term quality control testing partnerships for builders, EPC contractors, plywood mills, and industrial manufacturers. Corporate contracts include priority queueing, dedicated technical coordination, and volume-discounted rates.",
   },
 ];
 
@@ -276,7 +276,7 @@ export default function TestingHubClient() {
               </div>
             </div>
 
-            {/* Right Column: 4 Laboratory Credentials & Capability Cards */}
+            {/* Right Column: 4 Testing Credentials & Capability Cards */}
             <div className="lg:col-span-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
@@ -338,7 +338,7 @@ export default function TestingHubClient() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 pb-4 border-b border-slate-200">
           <div>
             <span className="text-xs font-bold text-red-600 uppercase tracking-widest">
-              LABORATORY DISCIPLINES
+              TESTING DISCIPLINES
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
               Materials Testing Services Directory
@@ -457,7 +457,7 @@ export default function TestingHubClient() {
               Material Testing Specifications at a Glance
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
-              Review published test standards, recommended sample submission sizes, and certified scopes across our laboratory services.
+              Review published test standards, recommended sample submission sizes, and certified scopes across our testing services.
             </p>
           </div>
 
@@ -513,7 +513,7 @@ export default function TestingHubClient() {
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Questions About Laboratory Testing Services
+              Questions About Testing Services
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-2">
               Technical answers regarding testing procedures, report validity, sample evaluation, and test parameters.

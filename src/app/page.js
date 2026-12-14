@@ -40,8 +40,40 @@ async function getLatestHomeBlogs() {
 }
 
 export const metadata = {
+  title: {
+    absolute:
+      "Minu Quality Testing Laboratories | Material Testing Lab in Noida & Delhi NCR",
+  },
+  description:
+    "Independent material testing laboratory at Plot No. 79, Sector 155, Noida offering certified testing for wood, plywood, drinking & construction water, furniture, hinges, cement, soil, aggregates, and concrete paver blocks.",
   alternates: {
     canonical: "https://mqtlab.com",
+  },
+  openGraph: {
+    title:
+      "Minu Quality Testing Laboratories | Material Testing Lab in Noida & Delhi NCR",
+    description:
+      "Reliable material testing laboratory at Plot No. 79, Sector 155, Noida. Physical, mechanical, and chemical testing across Delhi NCR and India.",
+    url: "https://mqtlab.com",
+    siteName: "MQT Lab",
+    images: [
+      {
+        url: "/hero-lab.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Minu Quality Testing Laboratories Facility Noida",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Minu Quality Testing Laboratories | Material Testing Lab Noida",
+    description:
+      "Comprehensive testing services for wood, plywood, water, cement, soil, aggregates, furniture & hardware.",
+    images: ["/hero-lab.jpg"],
   },
 };
 
@@ -55,7 +87,7 @@ const faqSchema = {
       url: "https://mqtlab.com",
       telephone: "+91-9971234474",
       email: "info@mqtlab.com",
-      image: "https://mqtlab.com/testing/laboratory-banner.png",
+      image: "https://mqtlab.com/hero-lab.jpg",
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",

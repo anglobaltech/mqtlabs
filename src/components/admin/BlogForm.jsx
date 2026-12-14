@@ -1852,9 +1852,9 @@ export default function BlogForm({ initialData = null, isEdit = false, onSubmit,
                                     )}
                                   </div>
 
-                                  {/* 2-Column Side-by-Side Sync: Option 1 (One by One) & Option 2 (Add All At Once) */}
+                                  {/* List Input Options: Single-item and Bulk Paste */}
                                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
-                                    {/* OPTION 1: ADD ONE BY ONE (Left — shows 1., 2., 3. or • dots) */}
+                                    {/* Single-item editor */}
                                     <div className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-2.5">
                                       <span className="block text-xs font-medium text-slate-600">
                                         Option 1: Add One By One
@@ -1896,7 +1896,7 @@ export default function BlogForm({ initialData = null, isEdit = false, onSubmit,
                                       </button>
                                     </div>
 
-                                    {/* OPTION 2: ADD ALL AT ONCE (Right — live syncs to Left in 1., 2., 3. or •) */}
+                                    {/* Bulk paste editor */}
                                     <div className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-2.5">
                                       <span className="block text-xs font-medium text-slate-600">
                                         Option 2: Add All At Once
@@ -2322,7 +2322,7 @@ export default function BlogForm({ initialData = null, isEdit = false, onSubmit,
               </div>
             )}
 
-            {/* 5 Selectable Section-Type Picker (always stays below sections) */}
+            {/* Section-Type Picker */}
             <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-xs font-medium text-slate-600 mr-1">
                 {formData.sections.length > 0 ? "Add Next Section:" : "Add Section:"}
